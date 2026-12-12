@@ -78,9 +78,18 @@ WHERE table_schema = 'masjidly' AND referenced_table_name IS NOT NULL
 ORDER BY table_name;
 ```
 
-- Type `exit` to leave. To rebuild the database by hand instead of `reset_db.bat`, run
-  `SOURCE C:/xampp/htdocs/masjidly/database/schema.sql;` and then `seed.sql` the same way (use forward slashes).
-  Like the reset script, this erases what is in the database.
+- Type `exit` to leave.
+
+### (Optional) Create the database from the Shell
+
+This does the same job as `reset_db.bat`. Type it at the `MariaDB>` prompt after `mysql -u root`. Use forward slashes in the paths:
+
+```sql
+SOURCE C:/xampp/htdocs/masjidly/database/schema.sql;
+SOURCE C:/xampp/htdocs/masjidly/database/seed.sql;
+```
+
+`schema.sql` drops and recreates the `masjidly` database, so everything in it is erased first.
 
 To show the nine features themselves with SQL, use `Masjidly_Shell_Demo.pdf`: run `reset_db.bat` first,
 paste its **Start** block (it sets `@admin`, the id of the admin who is "logged in"), then one block at a time.
