@@ -7,6 +7,7 @@ Every query is raw SQL with prepared statements (mysqli); there is no ORM.
 
 The build guide (`Masjidly_Build_Guide.pdf`) explains the database design and every query.
 Part 2 covers setting it up, Part 6 the nine features, and Part 9 showing it on a laptop.
+`Masjidly_Shell_Demo.pdf` has pasteable SQL for all nine features, for showing them from the XAMPP Shell.
 
 ## Run it on your laptop (Windows)
 
@@ -32,6 +33,57 @@ On macOS the folder is `/Applications/XAMPP/xamppfiles/htdocs/`, and the reset s
 | nusrat@example.com     | member | Nusrat Jahan                        |
 | mosharraf@example.com  | member | Alhaj Mosharraf Hossain, top donor  |
 | imam@example.com       | staff  | Maulana Abdur Rahman, the imam      |
+
+## Show the tables and relations in phpMyAdmin
+
+Start **Apache** and **MySQL** in the XAMPP Control Panel, then open <http://localhost/phpmyadmin/>.
+
+1. Click `masjidly` in the left list. The **Structure** tab lists the 10 tables and the view `fund_balances`
+   (a view stores no rows; it is a saved SELECT that works out each fund's balance).
+2. Click a table, then **Structure**: columns, types, primary key, UNIQUE and CHECK rules.
+3. Under that table's structure, click **Relation view**: the foreign keys and what they point to.
+4. Back at the database level, open **More** > **Designer** for a diagram of all the tables with their relations drawn as lines.
+5. The **SQL** tab runs any query, for example the ones in the next section.
+
+phpMyAdmin is only for looking. The pages of the website never use it; they talk to MySQL with prepared statements.
+
+## Show the database from the XAMPP Shell
+
+Everything above can also be done in the terminal. In the XAMPP Control Panel press **Shell**, then:
+
+```
+mysql -u root
+```
+
+XAMPP's `root` user has no password by default. At the `MariaDB [(none)]>` prompt type each line below and end it with `;`.
+
+```sql
+USE masjidly;
+SHOW FULL TABLES;
+DESCRIBE funds;
+SHOW CREATE TABLE donations\G
+SHOW INDEX FROM funds;
+SELECT * FROM fund_balances;
+```
+
+- `SHOW FULL TABLES` lists the 10 tables (type `BASE TABLE`) and the view (type `VIEW`).
+- `DESCRIBE` shows the columns and keys of one table; `SHOW CREATE TABLE ... \G` shows its whole definition,
+  including the foreign keys and CHECK rules.
+- All foreign keys of the project in one list (the relations):
+
+```sql
+SELECT table_name, column_name, referenced_table_name, referenced_column_name
+FROM information_schema.KEY_COLUMN_USAGE
+WHERE table_schema = 'masjidly' AND referenced_table_name IS NOT NULL
+ORDER BY table_name;
+```
+
+- Type `exit` to leave. To rebuild the database by hand instead of `reset_db.bat`, run
+  `SOURCE C:/xampp/htdocs/masjidly/database/schema.sql;` and then `seed.sql` the same way (use forward slashes).
+  Like the reset script, this erases what is in the database.
+
+To show the nine features themselves with SQL, use `Masjidly_Shell_Demo.pdf`: run `reset_db.bat` first,
+paste its **Start** block (it sets `@admin`, the id of the admin who is "logged in"), then one block at a time.
 
 ## Features and where they are
 
