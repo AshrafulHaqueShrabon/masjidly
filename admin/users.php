@@ -1,73 +1,45 @@
 <?php
-// admin/users.php - shared groundwork: list accounts and change a user's role.
-// Every feature page follows the same three steps.
-require_once __DIR__ . '/../includes/init.php';
-require_admin();
+// Admin: everyone who can log in, and change a member to admin (or back).
+require '../includes/db.php';
+admin_only();
 
-// Step 1: handle the submitted form (POST), then redirect.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $user_id = (int) ($_POST['user_id'] ?? 0);
-    $role    = $_POST['role'] ?? '';
-
-    if ($user_id === (int) current_user()['user_id']) {
-        flash('error', 'You cannot change your own role.');
-    } elseif (!in_array($role, ['admin', 'member'], true)) {
-        flash('error', 'Unknown role.');
-    } else {
-        // Staff are managed on the staff page, so their role is not changed here
-        db_run("UPDATE users SET role = ? WHERE user_id = ? AND role <> 'staff'",
-               'si', [$role, $user_id]);
-        flash('success', 'Role updated.');
+    if ($_POST['user_id'] == $_SESSION['user_id']) {
+        go('users.php', 'You cannot change your own role.', 'error');
     }
-    redirect('users.php');   // reloading the page will not resubmit the form
+    if (!in_array($_POST['role'], ['admin', 'member'])) {
+        go('users.php', 'Choose admin or member.', 'error');
+    }
+    run("UPDATE users SET role = ? WHERE user_id = ? AND role <> 'staff'", [$_POST['role'], $_POST['user_id']]);
+    go('users.php', 'Role changed.');
 }
 
-// Step 2: read the data the page shows.
-$users = db_all("SELECT u.user_id, u.full_name, u.email, u.phone, u.role,
-                        DATE_FORMAT(u.created_at, '%d %b %Y') AS joined
-                 FROM users u
-                 ORDER BY u.role, u.full_name");
+$users = run("SELECT user_id, full_name, email, phone, role FROM users ORDER BY role, full_name");
 
-// Step 3: show the page.
-$page_title = 'Users';
-require __DIR__ . '/../includes/header.php';
+$title = 'Users';
+require '../includes/header.php';
 ?>
-<div class="page-head">
-  <div>
-    <h1>Users</h1>
-    <p class="lead">Everyone who can log in. Staff accounts are managed on the Staff page.</p>
-  </div>
-  <input type="search" data-filter="#users-table" placeholder="Filter by name or email" class="filter-box">
-</div>
-<div class="table-wrap">
-<table id="users-table">
-  <thead>
-    <tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Role</th></tr>
-  </thead>
-  <tbody>
-  <?php foreach ($users as $u): ?>
+<h1>Users</h1>
+<table>
+  <tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th></th></tr>
+  <?php while ($u = mysqli_fetch_assoc($users)): ?>
     <tr>
       <td><?= e($u['full_name']) ?></td>
       <td><?= e($u['email']) ?></td>
-      <td class="nowrap"><?= e($u['phone']) ?></td>
-      <td class="nowrap"><?= e($u['joined']) ?></td>
+      <td><?= e($u['phone']) ?></td>
+      <td><?= e(label($u['role'])) ?></td>
       <td>
-        <?php if ($u['role'] === 'staff'): ?>
-          <span class="badge badge-amber">staff</span>
-        <?php else: ?>
-          <form method="post" class="inline">
-            <input type="hidden" name="user_id" value="<?= (int) $u['user_id'] ?>">
-            <select name="role" aria-label="Role of <?= e($u['full_name']) ?>">
-              <option value="member" <?= $u['role'] === 'member' ? 'selected' : '' ?>>member</option>
-              <option value="admin" <?= $u['role'] === 'admin' ? 'selected' : '' ?>>admin</option>
-            </select>
-            <button type="submit" class="btn-small">Save</button>
+        <?php if ($u['role'] !== 'staff' && $u['user_id'] != $_SESSION['user_id']): ?>
+          <?php $new_role = $u['role'] === 'admin' ? 'member' : 'admin'; ?>
+          <form method="post" class="row-form">
+            <input type="hidden" name="user_id" value="<?= e($u['user_id']) ?>">
+            <input type="hidden" name="role" value="<?= $new_role ?>">
+            <button type="submit">Make <?= $new_role ?></button>
           </form>
         <?php endif; ?>
       </td>
     </tr>
-  <?php endforeach; ?>
-  </tbody>
+  <?php endwhile; ?>
 </table>
-</div>
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<p>Staff accounts are managed on the <a href="staff.php">Staff</a> page.</p>
+<?php require '../includes/footer.php'; ?>

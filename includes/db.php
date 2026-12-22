@@ -1,43 +1,78 @@
 <?php
-// includes/db.php - one database connection shared by every page.
+// Included at the top of every page: starts the session, connects to MySQL,
+// and holds the small functions that all pages share.
+session_start();
+date_default_timezone_set('Asia/Dhaka');                     // Bangladesh time in PHP
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);   // errors throw exceptions
 
-// Make mysqli throw an exception when a query fails, so errors are never silent.
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+try {
+    $conn = mysqli_connect('localhost', 'root', '', 'masjidly');   // XAMPP defaults
+} catch (mysqli_sql_exception $ex) {
+    die('Cannot connect to MySQL. Is it started in the XAMPP Control Panel, and is database.sql imported?');
+}
+mysqli_set_charset($conn, 'utf8mb4');
+mysqli_query($conn, "SET time_zone = '+06:00'");             // Bangladesh time in MySQL
 
-// Connection settings. These are XAMPP's defaults: user root, no password, port 3306.
-// If MySQL on your laptop uses another port (Part 2), change DB_PORT on your laptop only.
-const DB_HOST = 'localhost';
-const DB_USER = 'root';
-const DB_PASS = '';
-const DB_NAME = 'masjidly';
-const DB_PORT = 3306;
+// ---------- Database ----------
 
-$conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME, DB_PORT);
-$conn->set_charset('utf8mb4');
-$conn->query("SET time_zone = '+06:00'");   // Bangladesh time, the same as PHP (init.php)
-
-// Run any SQL that has ? placeholders.
-// $types has one letter per value: i = integer, d = decimal, s = string.
-// Dates and times are sent as strings ('2026-11-04', '13:15').
-function db_run(string $sql, string $types = '', array $params = []): mysqli_stmt
-{
+// Run one SQL query. Each ? in the SQL is filled with the next value from $values.
+// Example: run("SELECT * FROM funds WHERE fund_id = ?", [3]);
+// It is the same prepare + bind + execute that login.php does step by step.
+function run($sql, $values = []) {
     global $conn;
-    $stmt = $conn->prepare($sql);
-    if ($types !== '') {
-        $stmt->bind_param($types, ...$params);
+    $stmt = mysqli_prepare($conn, $sql);
+    if ($values) {
+        $types = str_repeat('s', count($values));            // send every value as text; MySQL converts it
+        mysqli_stmt_bind_param($stmt, $types, ...$values);
     }
-    $stmt->execute();
-    return $stmt;
+    mysqli_stmt_execute($stmt);
+    return mysqli_stmt_get_result($stmt);                    // the rows, when it was a SELECT
 }
 
-// SELECT many rows -> array of rows (each row is an associative array).
-function db_all(string $sql, string $types = '', array $params = []): array
-{
-    return db_run($sql, $types, $params)->get_result()->fetch_all(MYSQLI_ASSOC);
+// Same as run(), but gives back only the first row (or null when nothing was found).
+function run_one($sql, $values = []) {
+    return mysqli_fetch_assoc(run($sql, $values));
 }
 
-// SELECT one row -> the row, or null when nothing matched.
-function db_one(string $sql, string $types = '', array $params = []): ?array
-{
-    return db_run($sql, $types, $params)->get_result()->fetch_assoc() ?: null;
+// ---------- Printing ----------
+
+// Safely print text coming from the database or a form.
+function e($text) {
+    return htmlspecialchars($text ?? '');
+}
+
+// 12500 -> Tk 12,500.00
+function money($amount) {
+    return 'Tk ' . number_format((float) $amount, 2);
+}
+
+// quran_class -> Quran class
+function label($word) {
+    return ucfirst(str_replace('_', ' ', $word ?? ''));
+}
+
+// ---------- Moving between pages ----------
+
+// Go to another page. The message is shown once at the top of that page (see header.php).
+function go($page, $message = '', $kind = 'success') {
+    if ($message !== '') {
+        $_SESSION['message'] = $message;
+        $_SESSION['kind']    = $kind;                        // 'success' (green) or 'error' (red)
+    }
+    header('Location: ' . $page);
+    exit;
+}
+
+// Put at the top of pages that need any logged-in user.
+function login_only() {
+    if (!isset($_SESSION['user_id'])) {
+        go('/masjidly/login.php', 'Please log in first.', 'error');
+    }
+}
+
+// Put at the top of every page in admin/: sends everyone else to the login page.
+function admin_only() {
+    if (($_SESSION['role'] ?? '') !== 'admin') {
+        go('/masjidly/login.php', 'Only admins can open that page.', 'error');
+    }
 }

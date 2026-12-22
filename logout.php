@@ -1,6 +1,4 @@
 <?php
-require_once __DIR__ . '/includes/init.php';
-
-$_SESSION = [];
+session_start();
 session_destroy();
-redirect(BASE_URL . '/index.php');
+header('Location: /masjidly/index.php');

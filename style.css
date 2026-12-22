@@ -1,0 +1,61 @@
+/* Masjidly: the only stylesheet. */
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f4; color: #222; }
+a { color: #0e4d38; }
+
+/* top menu, and the second menu that only admins see */
+header { background: #0e4d38; padding: 12px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+header a { color: #fff; text-decoration: none; margin-left: 16px; }
+header .brand { font-size: 20px; font-weight: bold; margin-left: 0; }
+.admin-menu { background: #dfe9e2; padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.admin-menu a { text-decoration: none; }
+
+main { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+footer { text-align: center; color: #666; font-size: 13px; padding: 20px; }
+
+h1, h2 { color: #0e4d38; }
+.card { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin: 20px 0; }
+.two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.boxes .card { margin: 0; }
+.boxes strong { display: block; font-size: 20px; margin-top: 6px; }
+@media (max-width: 800px) {
+  .two-columns, .boxes { grid-template-columns: 1fr; }
+  table { display: block; overflow-x: auto; }
+}
+
+/* tables */
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+th { background: #e8efe9; }
+.number { text-align: right; white-space: nowrap; }
+.total td { font-weight: bold; background: #f2f6f3; }
+
+/* forms */
+form label { display: block; margin-top: 10px; font-weight: bold; }
+input, select, textarea { width: 100%; padding: 8px; box-sizing: border-box; margin-top: 4px; font: inherit; }
+button { background: #0e4d38; color: #fff; border: 0; padding: 9px 16px; margin-top: 12px; border-radius: 4px; cursor: pointer; font: inherit; }
+
+/* forms on one line: filters above a table, and buttons inside a table row */
+.filter { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 16px 0; }
+.filter label { margin: 0; }
+.filter input, .filter select { width: auto; display: block; }
+.row-form { display: inline-flex; gap: 6px; align-items: center; margin: 2px 0; }
+.row-form input, .row-form select { width: auto; margin: 0; padding: 4px; }
+.row-form input[type=number] { width: 80px; }
+.row-form button { margin: 0; padding: 5px 10px; }
+button.delete { background: #b3261e; }
+
+progress { width: 100%; height: 16px; accent-color: #0e4d38; }
+
+/* messages */
+.error { background: #fde8e6; color: #b3261e; padding: 10px; border-radius: 4px; margin-bottom: 12px; }
+.success { background: #e3f4e8; color: #0e4d38; padding: 10px; border-radius: 4px; margin-bottom: 12px; }
+.login-box { max-width: 400px; margin: 0 auto; }
+.receipt { max-width: 700px; margin: 20px auto; }
+
+/* printing a receipt, statement or report: hide the menus and the forms */
+@media print {
+  header, .admin-menu, footer, form, .no-print { display: none; }
+  body { background: #fff; }
+  .card { border: 0; }
+}
