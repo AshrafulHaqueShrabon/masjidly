@@ -212,9 +212,9 @@ FROM funds f;
 USE masjidly;
 
 INSERT INTO users (user_id, full_name, email, phone, password_hash, role, designation, monthly_salary, joining_date, is_active) VALUES
-  (1, 'Abdul Karim', 'ashra@gmail.com', '01700000001', '1234', 'admin', NULL, NULL, NULL, NULL),
-  (2, 'Rafiqul Islam', 'rafiq@example.com', '01700000002', 'masjid123', 'admin', NULL, NULL, NULL, NULL),
-  (3, 'Tanvir Ahmed', 'tanvir@example.com', '01700000003', 'masjid123', 'member', NULL, NULL, NULL, NULL),
+  (1, 'Ashra', 'ashra@gmail.com', '01700000001', '1234', 'admin', NULL, NULL, NULL, NULL),
+  (2, 'Raiya', 'raiya@gmail.com', '01700000002', '1234', 'admin', NULL, NULL, NULL, NULL),
+  (3, 'Moshi', 'moshi@gmail.com', '01700000003', '1234', 'admin', NULL, NULL, NULL, NULL),
   (4, 'Nusrat Jahan', 'nusrat@example.com', '01700000004', 'masjid123', 'member', NULL, NULL, NULL, NULL),
   (5, 'Imran Hossain', 'imran@example.com', '01700000005', 'masjid123', 'member', NULL, NULL, NULL, NULL),
   (6, 'Alhaj Mosharraf Hossain', 'mosharraf@example.com', '01700000011', 'masjid123', 'member', NULL, NULL, NULL, NULL),
