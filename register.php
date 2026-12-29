@@ -3,8 +3,9 @@ require 'includes/db.php';
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $hash = password_hash($_POST['password'], PASSWORD_DEFAULT);   // only the hash is saved, never the password
     $stmt = mysqli_prepare($conn, "INSERT INTO users (full_name, email, phone, password_hash) VALUES (?, ?, ?, ?)");
-    mysqli_stmt_bind_param($stmt, 'ssss', $_POST['full_name'], $_POST['email'], $_POST['phone'], $_POST['password']);
+    mysqli_stmt_bind_param($stmt, 'ssss', $_POST['full_name'], $_POST['email'], $_POST['phone'], $hash);
     try {
         mysqli_stmt_execute($stmt);
         go('/masjidly/login.php', 'Account created. Please log in.');

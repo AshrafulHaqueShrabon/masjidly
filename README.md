@@ -13,7 +13,7 @@ Ramadan iftar and a public report. PHP + MySQL (XAMPP), HTML and CSS.
 | Who | Email | Password |
 |---|---|---|
 | Admin | ashra@gmail.com | 1234 |
-| Member | tanvir@example.com | masjid123 |
+| Member | nusrat@example.com | masjid123 |
 | Staff | imam@example.com | masjid123 |
 
 ## Which file does what

@@ -1,9 +1,9 @@
 <?php
-// Feature 3: find a donor and see every gift, and the donors who gave more than average.
+// Feature 3: find a donor and see every gift, all donors, and the donors who gave more than average.
 require '../includes/db.php';
 admin_only();
 
-// 1. Search by name or phone: donor_history.php?search=tanvir
+// 1. Search by name or phone: donor_history.php?search=nusrat
 $search = $_GET['search'] ?? '';
 $people = $search === '' ? null : run("SELECT user_id, full_name, phone, email FROM users
                                        WHERE full_name LIKE ? OR phone LIKE ?
@@ -19,7 +19,14 @@ $gifts = $donor ? run("SELECT d.donation_id, d.donation_date, f.fund_name, d.met
                        WHERE d.donor_id = ?
                        ORDER BY d.donation_date DESC", [$donor['user_id']]) : null;
 
-// 3. Donors whose total is above the average donor's total (HAVING with a nested query)
+// 3. Everyone who has given at least once. Anonymous gifts have no donor_id, so the JOIN leaves them out.
+$all = run("SELECT u.user_id, u.full_name, COUNT(*) AS gifts, SUM(d.amount) AS total
+            FROM users u
+            JOIN donations d ON d.donor_id = u.user_id
+            GROUP BY u.user_id, u.full_name
+            ORDER BY u.full_name");
+
+// 4. Donors whose total is above the average donor's total (HAVING with a nested query)
 $above = run("SELECT u.user_id, u.full_name, COUNT(*) AS gifts, SUM(d.amount) AS total
               FROM users u
               JOIN donations d ON d.donor_id = u.user_id
@@ -69,6 +76,19 @@ require '../includes/header.php';
     <tr class="total"><td colspan="3"><?= mysqli_num_rows($gifts) ?> gifts</td><td class="number"><?= money($total) ?></td><td></td></tr>
   </table>
 <?php endif; ?>
+
+<h2>All donors</h2>
+<p>Donations saved as anonymous have no name, so they are not listed here.</p>
+<table>
+  <tr><th>Donor</th><th class="number">Gifts</th><th class="number">Total given</th></tr>
+  <?php while ($a = mysqli_fetch_assoc($all)): ?>
+    <tr>
+      <td><a href="donor_history.php?user_id=<?= e($a['user_id']) ?>"><?= e($a['full_name']) ?></a></td>
+      <td class="number"><?= e($a['gifts']) ?></td>
+      <td class="number"><?= money($a['total']) ?></td>
+    </tr>
+  <?php endwhile; ?>
+</table>
 
 <h2>Donors who gave more than the average donor</h2>
 <table>

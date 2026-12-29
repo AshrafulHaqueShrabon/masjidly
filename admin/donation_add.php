@@ -67,6 +67,7 @@ require '../includes/header.php';
         <option value="regular">Regular</option>
         <option value="jumuah_collection">Jumu'ah collection</option>
       </select></label>
+    <p>For an iftar sponsorship, open <a href="sponsorships.php">Iftar pledges</a> and click Mark paid. The donation is saved for you.</p>
     <label>Date <input type="date" name="donation_date" max="<?= date('Y-m-d') ?>" value="<?= date('Y-m-d') ?>" required></label>
     <label>Note (optional) <input name="note" maxlength="255"></label>
     <label>Address for the receipt (optional) <input name="address" maxlength="255"></label>

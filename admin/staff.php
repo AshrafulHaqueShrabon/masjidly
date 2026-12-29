@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             run("INSERT INTO users (full_name, email, phone, password_hash, role,
                                     designation, monthly_salary, joining_date, is_active)
                  VALUES (?, ?, ?, ?, 'staff', ?, ?, ?, 1)",
-                [$_POST['full_name'], $_POST['email'], $_POST['phone'], $_POST['password'],
+                [$_POST['full_name'], $_POST['email'], $_POST['phone'], password_hash($_POST['password'], PASSWORD_DEFAULT),
                  $_POST['designation'], $_POST['monthly_salary'], $_POST['joining_date']]);
         } catch (mysqli_sql_exception $ex) {   // email is UNIQUE
             go('staff.php', 'Not saved: that email is already used.', 'error');

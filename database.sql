@@ -24,7 +24,7 @@ CREATE TABLE users (
   full_name      VARCHAR(100) NOT NULL,
   email          VARCHAR(100) NOT NULL UNIQUE,
   phone          VARCHAR(15),
-  password_hash  VARCHAR(255) NOT NULL,
+  password_hash  VARCHAR(255) NOT NULL,          -- from PHP password_hash(), never the real password
   role           ENUM('admin', 'member', 'staff') NOT NULL DEFAULT 'member',
   created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   designation    ENUM('imam', 'muazzin', 'khadem', 'other') NULL,   -- staff only
@@ -204,33 +204,34 @@ SELECT f.fund_id,
 FROM funds f;
 -- =============================================================
 -- Masjidly sample data.
--- The admin logs in with ashra@gmail.com / 1234.
+-- The three admins log in with the password: 1234
 -- All other sample users log in with the password: masjid123
+-- Only the hashes of these passwords are stored below.
 -- Ramadan 1448 dates are sample dates only.
 -- =============================================================
 
 USE masjidly;
 
 INSERT INTO users (user_id, full_name, email, phone, password_hash, role, designation, monthly_salary, joining_date, is_active) VALUES
-  (1, 'Ashra', 'ashra@gmail.com', '01700000001', '1234', 'admin', NULL, NULL, NULL, NULL),
-  (2, 'Raiya', 'raiya@gmail.com', '01700000002', '1234', 'admin', NULL, NULL, NULL, NULL),
-  (3, 'Moshi', 'moshi@gmail.com', '01700000003', '1234', 'admin', NULL, NULL, NULL, NULL),
-  (4, 'Nusrat Jahan', 'nusrat@example.com', '01700000004', 'masjid123', 'member', NULL, NULL, NULL, NULL),
-  (5, 'Imran Hossain', 'imran@example.com', '01700000005', 'masjid123', 'member', NULL, NULL, NULL, NULL),
-  (6, 'Alhaj Mosharraf Hossain', 'mosharraf@example.com', '01700000011', 'masjid123', 'member', NULL, NULL, NULL, NULL),
-  (7, 'Shahana Begum', 'shahana@example.com', '01700000012', 'masjid123', 'member', NULL, NULL, NULL, NULL),
-  (8, 'Md. Jahangir Alam', 'jahangir@example.com', '01700000013', 'masjid123', 'member', NULL, NULL, NULL, NULL),
-  (9, 'Farhana Akter', 'farhana@example.com', '01700000014', 'masjid123', 'member', NULL, NULL, NULL, NULL),
-  (10, 'Kazi Rezaul Karim', 'rezaul@example.com', '01700000015', 'masjid123', 'member', NULL, NULL, NULL, NULL),
-  (11, 'Abu Bakar Siddique', 'abubakar@example.com', '01700000016', 'masjid123', 'member', NULL, NULL, NULL, NULL),
-  (12, 'Rokeya Sultana', 'rokeya@example.com', '01700000017', 'masjid123', 'member', NULL, NULL, NULL, NULL),
-  (13, 'Mahbubur Rahman', 'mahbub@example.com', '01700000018', 'masjid123', 'member', NULL, NULL, NULL, NULL),
-  (14, 'Selina Parvin', 'selina@example.com', '01700000019', 'masjid123', 'member', NULL, NULL, NULL, NULL),
-  (15, 'Maulana Abdur Rahman', 'imam@example.com', '01700000021', 'masjid123', 'staff', 'imam', 18000, '2019-03-01', 1),
-  (16, 'Hafez Mizanur Rahman', 'mizan@example.com', '01700000022', 'masjid123', 'staff', 'muazzin', 12000, '2020-07-01', 1),
-  (17, 'Jamal Uddin', 'jamal@example.com', '01700000023', 'masjid123', 'staff', 'khadem', 8000, '2021-01-15', 1),
-  (18, 'Hafez Saiful Islam', 'saiful@example.com', '01700000024', 'masjid123', 'staff', 'other', 10000, '2026-06-01', 1),
-  (19, 'Kamal Hossain', 'kamal@example.com', '01700000025', 'masjid123', 'staff', 'khadem', 7000, '2022-03-01', 0);
+  (1, 'Ashra', 'ashra@gmail.com', '01700000001', '$2y$10$cYWo6lhqcqGFBSLpwG8g/.DZfPLvQUvAUEpS1NkpVvpkcvZGIxFKy', 'admin', NULL, NULL, NULL, NULL),
+  (2, 'Raiya', 'raiya@gmail.com', '01700000002', '$2y$10$xRwmfsqZfrMQeSrCp..9Pehz4PSv5QYJJkgbINxxQhwEDsuOwLfGu', 'admin', NULL, NULL, NULL, NULL),
+  (3, 'Moshi', 'moshi@gmail.com', '01700000003', '$2y$10$UiaEUZRAhnFRvgh28X/RXehcYgeEGJsijVt7lOr6p4L87aUoZvlGW', 'admin', NULL, NULL, NULL, NULL),
+  (4, 'Nusrat Jahan', 'nusrat@example.com', '01700000004', '$2y$10$VtgSiwQD3hR2g1gKRgl1iekXI0pDksjvZDIKNViT6rmvxFb6icfum', 'member', NULL, NULL, NULL, NULL),
+  (5, 'Imran Hossain', 'imran@example.com', '01700000005', '$2y$10$y/.gNht9HPMh7U8T/UrB8.zvCwyHKKCjWgsogPAxh6v4GGLCBbP9u', 'member', NULL, NULL, NULL, NULL),
+  (6, 'Alhaj Mosharraf Hossain', 'mosharraf@example.com', '01700000011', '$2y$10$3lqoGn/xP8fv/4RDUduM7.sT/67rrseUFD2WSpqV0tGUNP.9FAazm', 'member', NULL, NULL, NULL, NULL),
+  (7, 'Shahana Begum', 'shahana@example.com', '01700000012', '$2y$10$2fUo/30mG1USGCySUW6BfuaiCCEFuXEadfx9Sj6T5XnpU2/4UYVzC', 'member', NULL, NULL, NULL, NULL),
+  (8, 'Md. Jahangir Alam', 'jahangir@example.com', '01700000013', '$2y$10$o7GnxohHYcs4BLmpfjciHuq.sIM./UjJRypl3A22mAcSbKQ3ss74u', 'member', NULL, NULL, NULL, NULL),
+  (9, 'Farhana Akter', 'farhana@example.com', '01700000014', '$2y$10$tYYN9tg03l0r.SfPedDlhOxkfaOpuwdLDM.8xTM2t3SKosjn2cVXa', 'member', NULL, NULL, NULL, NULL),
+  (10, 'Kazi Rezaul Karim', 'rezaul@example.com', '01700000015', '$2y$10$VhWbKcyVkhDMwqfLXhotQu1q33DJIH81xIar/Wc11LhuYCxxj63JS', 'member', NULL, NULL, NULL, NULL),
+  (11, 'Abu Bakar Siddique', 'abubakar@example.com', '01700000016', '$2y$10$.ySMlf2R8Ig46bpg0HqdueNN6TZIkdTdYILyQ2hXEtnedIDubjV2m', 'member', NULL, NULL, NULL, NULL),
+  (12, 'Rokeya Sultana', 'rokeya@example.com', '01700000017', '$2y$10$r7QVG0ev5ad8xpPKWRQFA.7xR3/WdprJmvPnVIQfK0/9z.T5fyetW', 'member', NULL, NULL, NULL, NULL),
+  (13, 'Mahbubur Rahman', 'mahbub@example.com', '01700000018', '$2y$10$DGaIapFg3GjjKkvF2qVcgO58yCnnRoAsiDJ3bGTaLM5ZU7aSWe.mi', 'member', NULL, NULL, NULL, NULL),
+  (14, 'Selina Parvin', 'selina@example.com', '01700000019', '$2y$10$ghiEyrkFJneMcOm6iHQ8AOh0sF20PXtL950R49ME3pG9Kw55EbxN6', 'member', NULL, NULL, NULL, NULL),
+  (15, 'Maulana Abdur Rahman', 'imam@example.com', '01700000021', '$2y$10$9VX5g1FSCQkDnSphgwberuQCIEvQ52TKrEjOFourzEOPDg7SzJkM2', 'staff', 'imam', 18000, '2019-03-01', 1),
+  (16, 'Hafez Mizanur Rahman', 'mizan@example.com', '01700000022', '$2y$10$uqDZGeANRkyHN2uwuqEpJ.G/kjy/TBDzU3HoPRKISOU.tcPqvNZwa', 'staff', 'muazzin', 12000, '2020-07-01', 1),
+  (17, 'Jamal Uddin', 'jamal@example.com', '01700000023', '$2y$10$4XFASNgMhXWZUMv2olX23.4DSBcA/OhfBiiDvGnIcunr2E0YayYyS', 'staff', 'khadem', 8000, '2021-01-15', 1),
+  (18, 'Hafez Saiful Islam', 'saiful@example.com', '01700000024', '$2y$10$464xdI1Uskp68BdTHC3dX.A.xYnDmBjbhEp.QQZiVPQ1hv3nTCRwe', 'staff', 'other', 10000, '2026-06-01', 1),
+  (19, 'Kamal Hossain', 'kamal@example.com', '01700000025', '$2y$10$lqrHlI3wYNngNPaVEa3PHeeFYTsa5yVYfEgP3m.5KNfqjB0oeuQ3O', 'staff', 'khadem', 7000, '2022-03-01', 0);
 
 INSERT INTO funds (fund_id, fund_name, description, target_amount, is_active) VALUES
   (1, 'General Fund', 'Daily running costs: utilities, cleaning and staff salaries', NULL, 1),
