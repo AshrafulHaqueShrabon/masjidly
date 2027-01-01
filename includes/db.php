@@ -13,6 +13,11 @@ try {
 mysqli_set_charset($conn, 'utf8mb4');
 mysqli_query($conn, "SET time_zone = '+06:00'");             // Bangladesh time in MySQL
 
+// An admin can change someone's role while they are logged in, so read it again on every page.
+if (isset($_SESSION['user_id'])) {
+    $_SESSION['role'] = run_one("SELECT role FROM users WHERE user_id = ?", [$_SESSION['user_id']])['role'] ?? 'member';
+}
+
 // ---------- Database ----------
 
 // Run one SQL query. Each ? in the SQL is filled with the next value from $values.

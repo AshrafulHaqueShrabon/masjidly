@@ -27,9 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new Exception('This pledge is not waiting for payment.');
             }
             // 2. Save the money as a donation
-            $fund = run_one("SELECT fund_id FROM funds WHERE fund_name = 'Ramadan Iftar'");
+            $fund = run_one("SELECT fund_id FROM funds WHERE fund_name = 'Ramadan Iftar' AND is_active = 1");
             if (!$fund) {
-                throw new Exception('There is no fund called Ramadan Iftar.');
+                throw new Exception('There is no active fund called Ramadan Iftar.');
             }
             run("INSERT INTO donations (donor_id, fund_id, amount, method, donation_type, donation_date, note, recorded_by)
                  VALUES (?, ?, ?, ?, 'iftar_sponsorship', CURDATE(), ?, ?)",

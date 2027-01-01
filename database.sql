@@ -213,9 +213,9 @@ FROM funds f;
 USE masjidly;
 
 INSERT INTO users (user_id, full_name, email, phone, password_hash, role, designation, monthly_salary, joining_date, is_active) VALUES
-  (1, 'Ashra', 'ashra@gmail.com', '01700000001', '$2y$10$cYWo6lhqcqGFBSLpwG8g/.DZfPLvQUvAUEpS1NkpVvpkcvZGIxFKy', 'admin', NULL, NULL, NULL, NULL),
-  (2, 'Raiya', 'raiya@gmail.com', '01700000002', '$2y$10$xRwmfsqZfrMQeSrCp..9Pehz4PSv5QYJJkgbINxxQhwEDsuOwLfGu', 'admin', NULL, NULL, NULL, NULL),
-  (3, 'Moshi', 'moshi@gmail.com', '01700000003', '$2y$10$UiaEUZRAhnFRvgh28X/RXehcYgeEGJsijVt7lOr6p4L87aUoZvlGW', 'admin', NULL, NULL, NULL, NULL),
+  (1, 'Ashraful', 'ashraful@gmail.com', '01700000001', '$2y$10$cYWo6lhqcqGFBSLpwG8g/.DZfPLvQUvAUEpS1NkpVvpkcvZGIxFKy', 'admin', NULL, NULL, NULL, NULL),
+  (2, 'Raiyan', 'raiyan@gmail.com', '01700000002', '$2y$10$xRwmfsqZfrMQeSrCp..9Pehz4PSv5QYJJkgbINxxQhwEDsuOwLfGu', 'admin', NULL, NULL, NULL, NULL),
+  (3, 'Moshiur', 'moshiur@gmail.com', '01700000003', '$2y$10$UiaEUZRAhnFRvgh28X/RXehcYgeEGJsijVt7lOr6p4L87aUoZvlGW', 'admin', NULL, NULL, NULL, NULL),
   (4, 'Nusrat Jahan', 'nusrat@example.com', '01700000004', '$2y$10$VtgSiwQD3hR2g1gKRgl1iekXI0pDksjvZDIKNViT6rmvxFb6icfum', 'member', NULL, NULL, NULL, NULL),
   (5, 'Imran Hossain', 'imran@example.com', '01700000005', '$2y$10$y/.gNht9HPMh7U8T/UrB8.zvCwyHKKCjWgsogPAxh6v4GGLCBbP9u', 'member', NULL, NULL, NULL, NULL),
   (6, 'Alhaj Mosharraf Hossain', 'mosharraf@example.com', '01700000011', '$2y$10$3lqoGn/xP8fv/4RDUduM7.sT/67rrseUFD2WSpqV0tGUNP.9FAazm', 'member', NULL, NULL, NULL, NULL),
@@ -342,7 +342,37 @@ INSERT INTO donations (donation_id, donor_id, fund_id, amount, method, donation_
   (98, NULL, 1, 18300, 'cash', 'jumuah_collection', '2026-10-23', 'Jumu''ah box collection', 1, NULL),
   (99, 8, 4, 8000, 'bkash', 'iftar_sponsorship', '2026-10-28', 'Iftar sponsorship, Ramadan 1448 day 5', 1, NULL),
   (100, NULL, 1, 30000, 'cash', 'jumuah_collection', '2026-10-30', 'Jumu''ah box collection', 1, NULL),
-  (101, 5, 4, 4800, 'cash', 'iftar_sponsorship', '2026-11-02', 'Iftar sponsorship, Ramadan 1448 day 10', 1, NULL);
+  (101, 5, 4, 4800, 'cash', 'iftar_sponsorship', '2026-11-02', 'Iftar sponsorship, Ramadan 1448 day 10', 1, NULL),
+  (102, 3, 1, 1000, 'bkash', 'regular', '2026-11-03', 'Monthly contribution', 1, NULL),
+  (103, 14, 6, 3000, 'cash', 'regular', '2026-11-05', NULL, 2, 'Shyamoli, Dhaka'),
+  (104, NULL, 1, 27400, 'cash', 'jumuah_collection', '2026-11-06', 'Jumu''ah box collection', 1, NULL),
+  (105, 5, 1, 2000, 'cash', 'regular', '2026-11-08', NULL, 2, NULL),
+  (106, 8, 6, 10000, 'bkash', 'regular', '2026-11-10', NULL, 1, 'Mohammadpur, Dhaka'),
+  (107, NULL, 1, 24650, 'cash', 'jumuah_collection', '2026-11-13', 'Jumu''ah box collection', 1, NULL),
+  (108, NULL, 6, 14500, 'cash', 'jumuah_collection', '2026-11-13', 'Special collection after Jumu''ah', 1, NULL),
+  (109, 12, 3, 12000, 'bkash', 'regular', '2026-11-17', NULL, 2, 'Adabor, Dhaka'),
+  (110, NULL, 1, 29800, 'cash', 'jumuah_collection', '2026-11-20', 'Jumu''ah box collection', 1, NULL),
+  (111, 9, 6, 4000, 'cash', 'regular', '2026-11-22', NULL, 2, 'Shyamoli, Dhaka'),
+  (112, 10, 2, 60000, 'bank', 'regular', '2026-11-26', NULL, 1, 'Lalmatia, Dhaka'),
+  (113, NULL, 1, 22350, 'cash', 'jumuah_collection', '2026-11-27', 'Jumu''ah box collection', 1, NULL),
+  (114, 4, 6, 1500, 'nagad', 'regular', '2026-12-02', NULL, 2, NULL),
+  (115, 3, 1, 1000, 'bkash', 'regular', '2026-12-03', 'Monthly contribution', 1, NULL),
+  (116, 6, 2, 150000, 'bank', 'regular', '2026-12-03', 'Second floor pledge, part 3', 1, 'Hossain Traders, Asad Gate, Dhaka'),
+  (117, NULL, 1, 26150, 'cash', 'jumuah_collection', '2026-12-04', 'Jumu''ah box collection', 1, NULL),
+  (118, 7, 3, 10000, 'cash', 'regular', '2026-12-08', NULL, 2, 'Adabor, Dhaka'),
+  (119, NULL, 1, 23900, 'cash', 'jumuah_collection', '2026-12-11', 'Jumu''ah box collection', 1, NULL),
+  (120, NULL, 6, 5000, 'cash', 'regular', '2026-12-13', 'Anonymous', 2, NULL),
+  (121, 13, 2, 40000, 'bank', 'regular', '2026-12-15', NULL, 1, 'Mohammadpur, Dhaka'),
+  (122, NULL, 1, 28700, 'cash', 'jumuah_collection', '2026-12-18', 'Jumu''ah box collection', 1, NULL),
+  (123, 10, 4, 12000, 'bank', 'iftar_sponsorship', '2026-12-20', 'Iftar sponsorship, Ramadan 1448 day 2', 1, NULL),
+  (124, 11, 4, 12000, 'cash', 'iftar_sponsorship', '2026-12-24', 'Iftar sponsorship, Ramadan 1448 day 3', 1, NULL),
+  (125, NULL, 1, 21550, 'cash', 'jumuah_collection', '2026-12-25', 'Jumu''ah box collection', 1, NULL),
+  (126, 5, 6, 3000, 'cash', 'regular', '2026-12-27', NULL, 2, NULL),
+  (127, 13, 4, 12000, 'bkash', 'iftar_sponsorship', '2026-12-28', 'Iftar sponsorship, Ramadan 1448 day 15', 1, NULL),
+  (128, 8, 3, 15000, 'bank', 'regular', '2026-12-30', NULL, 1, 'Mohammadpur, Dhaka'),
+  (129, 7, 6, 5000, 'cash', 'regular', '2027-01-01', NULL, 2, 'Adabor, Dhaka'),
+  (130, 12, 1, 5000, 'bkash', 'regular', '2027-01-01', NULL, 1, 'Adabor, Dhaka'),
+  (131, NULL, 1, 30250, 'cash', 'jumuah_collection', '2027-01-01', 'Jumu''ah box collection', 1, NULL);
 
 INSERT INTO expense_categories (category_id, category_name) VALUES
   (1, 'Electricity'),
@@ -404,7 +434,20 @@ INSERT INTO expenses (expense_id, fund_id, category_id, amount, expense_date, vo
   (44, 1, 5, 12000, '2026-09-26', 'EV-2602', 'Seerat program: refreshments', 2),
   (45, 1, 1, 9600, '2026-10-12', 'EL-2610', 'Monthly electricity bill', 1),
   (46, 1, 2, 1600, '2026-10-14', 'WA-2610', 'WASA water bill', 1),
-  (47, 1, 3, 7500, '2026-10-19', 'RP-2603', 'Sound system amplifier repair', 1);
+  (47, 1, 3, 7500, '2026-10-19', 'RP-2603', 'Sound system amplifier repair', 1),
+  (48, 1, 1, 8100, '2026-11-12', 'EL-2611', 'Monthly electricity bill', 1),
+  (49, 1, 2, 1550, '2026-11-14', 'WA-2611', 'WASA water bill', 1),
+  (50, 2, 7, 70000, '2026-11-16', 'CN-2608', 'Masons and labour for the second floor', 1),
+  (51, 1, 4, 2500, '2026-11-20', 'CL-2611', 'Brooms, phenyl, soap and tissues', 2),
+  (52, 1, 5, 15000, '2026-11-20', 'EV-2603', 'Monthly waz mahfil: sound and refreshments', 2),
+  (53, 2, 6, 85000, '2026-12-10', 'CN-2609', 'Electrical wiring and lights for the second floor', 1),
+  (54, 1, 1, 7000, '2026-12-12', 'EL-2612', 'Monthly electricity bill', 1),
+  (55, 6, 10, 30000, '2026-12-12', 'RL-2603', '100 blankets for poor families, first lot', 1),
+  (56, 1, 2, 1500, '2026-12-14', 'WA-2612', 'WASA water bill', 1),
+  (57, 3, 8, 6500, '2026-12-14', 'MD-2604', 'Books for the new Quran class', 2),
+  (58, 1, 3, 5500, '2026-12-17', 'RP-2604', 'Water pump repair', 1),
+  (59, 2, 7, 60000, '2026-12-22', 'CN-2610', 'Masons and labour for the second floor', 1),
+  (60, 6, 10, 12000, '2027-01-01', 'RL-2701', '40 blankets for poor families, second lot', 1);
 
 INSERT INTO salary_payments (staff_id, fund_id, salary_month, amount, paid_on, paid_by) VALUES
   (19, 1, '2025-12-01', 7000, '2026-01-05', 1),
@@ -440,7 +483,13 @@ INSERT INTO salary_payments (staff_id, fund_id, salary_month, amount, paid_on, p
   (17, 1, '2026-09-01', 8000, '2026-10-05', 1),
   (18, 3, '2026-09-01', 10000, '2026-10-05', 1),
   (15, 1, '2026-10-01', 18000, '2026-11-03', 1),
-  (16, 1, '2026-10-01', 12000, '2026-11-03', 1);
+  (16, 1, '2026-10-01', 12000, '2026-11-03', 1),
+  (17, 1, '2026-10-01', 8000, '2026-11-05', 1),
+  (18, 3, '2026-10-01', 10000, '2026-11-05', 1),
+  (15, 1, '2026-11-01', 18000, '2026-12-05', 1),
+  (16, 1, '2026-11-01', 12000, '2026-12-05', 1),
+  (17, 1, '2026-11-01', 8000, '2026-12-05', 1),
+  (18, 3, '2026-11-01', 10000, '2026-12-05', 1);
 
 INSERT INTO jamaat_times (jamaat_id, prayer, jamaat_time, effective_from, note, set_by) VALUES
   (1, 'fajr', '05:45:00', '2026-01-01', NULL, 2),
@@ -463,7 +512,14 @@ INSERT INTO jamaat_times (jamaat_id, prayer, jamaat_time, effective_from, note, 
   (18, 'fajr', '05:30:00', '2026-11-15', NULL, 2),
   (19, 'asr', '15:55:00', '2026-11-15', NULL, 2),
   (20, 'maghrib', '17:20:00', '2026-11-15', '5 minutes after azan', 2),
-  (21, 'isha', '19:15:00', '2026-11-15', NULL, 2);
+  (21, 'isha', '19:15:00', '2026-11-15', NULL, 2),
+  (22, 'fajr', '05:45:00', '2026-12-15', NULL, 2),
+  (23, 'maghrib', '17:25:00', '2026-12-25', '5 minutes after azan', 2),
+  (24, 'asr', '16:10:00', '2027-01-15', NULL, 2),
+  (25, 'maghrib', '17:40:00', '2027-01-15', '5 minutes after azan', 2),
+  (26, 'asr', '16:20:00', '2027-02-01', NULL, 2),
+  (27, 'maghrib', '17:50:00', '2027-02-01', '5 minutes after azan', 2),
+  (28, 'isha', '19:30:00', '2027-02-01', NULL, 2);
 
 INSERT INTO programs (program_id, title, program_type, description, speaker, starts_at, location, posted_by, created_at) VALUES
   (1, 'Seerat program', 'waz', 'Lives of the Prophet''s companions', 'Maulana Abdur Rahman', '2026-09-25 19:45:00', 'Mosque courtyard', 2, '2026-09-15 10:00:00'),
@@ -473,7 +529,15 @@ INSERT INTO programs (program_id, title, program_type, description, speaker, sta
   (5, 'Monthly waz mahfil', 'waz', 'Topic: preparing for winter, helping neighbours', 'Guest speaker (to be announced)', '2026-11-20 19:45:00', 'Mosque courtyard', 2, '2026-11-01 09:00:00'),
   (6, 'Winter jamaat times start soon', 'notice', 'Fajr, Asr, Maghrib and Isha move earlier. See the times on the home page.', NULL, NULL, NULL, 2, '2026-11-01 12:00:00'),
   (7, 'Water supply off on Saturday', 'notice', 'The water tank will be cleaned on Saturday, 10 AM to 2 PM. Please make wudu at home.', NULL, NULL, NULL, 2, '2026-11-02 12:00:00'),
-  (8, 'Winter Blanket Drive has started', 'notice', 'Donate to the Winter Blanket Drive fund at the office or by bKash.', NULL, NULL, NULL, 1, '2026-11-03 12:00:00');
+  (8, 'Winter Blanket Drive has started', 'notice', 'Donate to the Winter Blanket Drive fund at the office or by bKash.', NULL, NULL, NULL, 1, '2026-11-03 12:00:00'),
+  (9, 'Blankets given to 100 families', 'notice', 'Thank you to everyone who donated. A second lot will be given in January.', NULL, NULL, NULL, 1, '2026-12-13 12:00:00'),
+  (10, 'Sponsor iftar this Ramadan', 'notice', 'Choose a day on the Iftar calendar page. Many days still need a sponsor.', NULL, NULL, NULL, 2, '2026-12-18 12:00:00'),
+  (11, 'Second floor wiring is finished', 'notice', 'Plaster and paint work comes next. Please keep children away from the stairs.', NULL, NULL, NULL, 1, '2026-12-24 12:00:00'),
+  (12, 'December accounts are ready', 'notice', 'See the income and spending of every fund on the Report page.', NULL, NULL, NULL, 1, '2027-01-01 10:00:00'),
+  (13, 'Weekly taleem', 'taleem', 'Reading and discussion from Riyad as-Salihin', 'Maulana Abdur Rahman', '2027-01-07 16:30:00', 'Main prayer hall', 2, '2026-12-28 10:00:00'),
+  (14, 'Committee meeting: Ramadan planning', 'meeting', 'Iftar sponsors, tarawih and volunteers', NULL, '2027-01-16 20:30:00', 'Office room', 1, '2026-12-29 10:00:00'),
+  (15, 'Annual waz mahfil', 'waz', 'Topic: preparing for Ramadan', 'Guest speaker (to be announced)', '2027-01-29 19:45:00', 'Mosque courtyard', 2, '2026-12-30 10:00:00'),
+  (16, 'Quran recitation class for adults', 'quran_class', 'Tajweed practice before Ramadan', 'Hafez Saiful Islam', '2027-02-02 20:00:00', 'Madrasa room', 2, '2026-12-30 11:00:00');
 
 INSERT INTO ramadan_days (day_id, hijri_year, day_number, greg_date, expected_people) VALUES
   (1, 1448, 1, '2027-02-08', 150),
@@ -513,8 +577,12 @@ INSERT INTO iftar_sponsorships (sponsorship_id, day_id, people_covered, pledged_
   (3, 5, 50, 4000, 'pledged', NULL),
   (4, 10, 30, 2400, 'pledged', NULL),
   (5, 10, 60, 4800, 'paid', 101),
-  (6, 15, 150, 12000, 'pledged', NULL),
+  (6, 15, 150, 12000, 'paid', 127),
   (7, 27, 150, 12000, 'pledged', NULL),
   (8, 27, 100, 8000, 'pledged', NULL),
   (9, 20, 75, 6000, 'cancelled', NULL),
-  (10, 2, 150, 12000, 'pledged', NULL);
+  (10, 2, 150, 12000, 'paid', 123),
+  (11, 3, 150, 12000, 'paid', 124),
+  (12, 12, 120, 9600, 'pledged', NULL),
+  (13, 19, 100, 8000, 'pledged', NULL),
+  (14, 21, 75, 6000, 'pledged', NULL);

@@ -13,6 +13,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($_POST['amount'] <= 0 || $_POST['donation_date'] === '' || $_POST['donation_date'] > date('Y-m-d')) {
         go('donation_add.php', 'Enter an amount above zero and a date that is not in the future.', 'error');
     }
+    if ($_POST['donation_type'] === 'jumuah_collection' && $donor !== null) {   // the box has no single giver
+        go('donation_add.php', "A Jumu'ah collection has no donor. Choose Anonymous, or change the type to Regular.", 'error');
+    }
+    if ($_POST['amount'] > 99999999.99) {   // the largest amount DECIMAL(10,2) can hold
+        go('donation_add.php', 'The amount is too large. The limit is ' . money(99999999.99) . '.', 'error');
+    }
     run("INSERT INTO donations (donor_id, fund_id, amount, method, donation_type, donation_date, note, address, recorded_by)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
         [$donor, $_POST['fund_id'], $_POST['amount'], $_POST['method'], $_POST['donation_type'],

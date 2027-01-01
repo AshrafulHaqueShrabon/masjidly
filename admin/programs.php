@@ -12,21 +12,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         go('programs.php', 'Removed.');
     }
 
-    // action = save: program_id 0 means a new one
-    $starts = $_POST['program_type'] === 'notice' ? null : $_POST['starts_at'];
+    // action = save: program_id 0 means a new one. A notice has no time, speaker or place.
+    $notice   = $_POST['program_type'] === 'notice';
+    $starts   = $notice ? null : $_POST['starts_at'];
+    $speaker  = $notice ? null : $_POST['speaker'];
+    $location = $notice ? null : $_POST['location'];
     if ($starts === '') {
         go('programs.php', 'A program needs a date and time. Only a notice has none.', 'error');
     }
     if ($id == 0) {
         run("INSERT INTO programs (title, program_type, description, speaker, starts_at, location, posted_by)
              VALUES (?, ?, ?, ?, ?, ?, ?)",
-            [$_POST['title'], $_POST['program_type'], $_POST['description'], $_POST['speaker'],
-             $starts, $_POST['location'], $_SESSION['user_id']]);
+            [$_POST['title'], $_POST['program_type'], $_POST['description'], $speaker,
+             $starts, $location, $_SESSION['user_id']]);
     } else {
         run("UPDATE programs SET title = ?, program_type = ?, description = ?, speaker = ?, starts_at = ?, location = ?
              WHERE program_id = ?",
-            [$_POST['title'], $_POST['program_type'], $_POST['description'], $_POST['speaker'],
-             $starts, $_POST['location'], $id]);
+            [$_POST['title'], $_POST['program_type'], $_POST['description'], $speaker,
+             $starts, $location, $id]);
     }
     go('programs.php', 'Saved.');
 }

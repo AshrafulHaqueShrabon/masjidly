@@ -21,7 +21,7 @@ header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename="masjidly-' . $month . '.csv"');
 
 $file = fopen('php://output', 'w');
-fputcsv($file, ['Fund', 'Income', 'Spending', 'Left over'], ',', '"', '');
+fputcsv($file, ['Fund', 'Income', 'Spending', 'Left over'], ',', '"', '\\');
 while ($r = mysqli_fetch_assoc($rows)) {
-    fputcsv($file, [$r['fund_name'], $r['income'], $r['spending'], $r['income'] - $r['spending']], ',', '"', '');
+    fputcsv($file, [$r['fund_name'], $r['income'], $r['spending'], $r['income'] - $r['spending']], ',', '"', '\\');
 }
