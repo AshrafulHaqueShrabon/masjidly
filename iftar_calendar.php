@@ -49,7 +49,7 @@ require 'includes/header.php';
       <td><?= e($d['date']) ?></td>
       <td class="number"><?= e($d['expected_people']) ?></td>
       <td class="number"><?= e($d['covered']) ?></td>
-      <td class="number"><?= $d['needed'] == 0 ? 'Covered' : e($d['needed']) ?></td>
+      <td class="number" data-sort="<?= e($d['needed']) ?>"><?= $d['needed'] == 0 ? 'Covered' : e($d['needed']) ?></td>
       <?php if ($logged_in): ?>
         <td>
           <?php if ($d['needed'] > 0): ?>

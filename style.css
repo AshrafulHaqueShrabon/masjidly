@@ -149,6 +149,15 @@ tr:first-child:last-child > th:last-child { border-bottom-right-radius: 13px; }
 .card th { position: static; }
 .card tr > th, .card tr:last-child > td { border-radius: 0 !important; }
 
+/* headings that sort the table when clicked (sort.js). The arrow shows the order */
+th button { display: inline-flex; align-items: center; gap: 5px; min-height: 0; padding: 0; background: none; border: 0; border-radius: 4px; color: inherit; font: inherit; }
+th button:hover, th[aria-sort] button { background: none; color: var(--green); }
+th button::after { content: "\2195"; font-size: 12px; line-height: 1; opacity: .45; }
+th[aria-sort] button::after { opacity: 1; }
+th[aria-sort=ascending] button::after { content: "\2191"; }
+th[aria-sort=descending] button::after { content: "\2193"; }
+th.number button { flex-direction: row-reverse; }
+
 .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 13px; font-weight: 600; background: #edf1ef; color: var(--muted); }
 .badge.active, .badge.paid { background: var(--mint); color: var(--green); }
 .badge.pledged { background: #fbf0d9; color: #76500f; }
@@ -268,6 +277,7 @@ h1 + .error { margin: 0 0 20px; }
   tbody { display: table-row-group; }
   th { position: static; }
   th, td { border-radius: 0 !important; }
+  th button::after { display: none; }
   tr { break-inside: avoid; }
   h2 { break-after: avoid; }
 }

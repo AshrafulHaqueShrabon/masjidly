@@ -4,7 +4,7 @@ One place for a mosque's funds, donations, expenses, staff salaries, jamaat time
 Every taka is recorded against a named fund, and anyone can read the public report.
 
 CSE370 Database Systems Lab project, Section 04, Group 05.
-Built with PHP, MySQL (MariaDB in XAMPP), HTML and CSS. Every query is raw SQL that we wrote ourselves.
+Built with PHP, MySQL (MariaDB in XAMPP), HTML, CSS and a little JavaScript. Every query is raw SQL that we wrote ourselves.
 
 **Contents:**
 [Set it up](#set-it-up) |
@@ -339,6 +339,7 @@ To show that nobody can be paid twice, run query **6.5** from [SQL_Showcase.md](
 | `admin/` | Pages only admins can open |
 | `member/` | Pages for any logged-in user |
 | `style.css` | The only stylesheet |
+| `sort.js` | Sorts any table when a column heading is clicked |
 | `database.sql` | Tables, view and sample data |
 | `SQL_Showcase.md` | Queries for all 12 features |
 
