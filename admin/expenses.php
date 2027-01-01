@@ -113,8 +113,10 @@ require '../includes/header.php';
     <label>Date <input type="date" name="expense_date" max="<?= date('Y-m-d') ?>" value="<?= e($edit['expense_date'] ?? date('Y-m-d')) ?>" required></label>
     <label>Voucher no. (optional) <input name="voucher_no" maxlength="30" value="<?= e($edit['voucher_no'] ?? '') ?>"></label>
     <label>Description <input name="description" maxlength="255" value="<?= e($edit['description'] ?? '') ?>"></label>
-    <button type="submit"><?= $edit ? 'Save changes' : 'Save expense' ?></button>
-    <?php if ($edit): ?><a href="expenses.php">Cancel</a><?php endif; ?>
+    <div class="actions">
+      <button type="submit"><?= $edit ? 'Save changes' : 'Save expense' ?></button>
+      <?php if ($edit): ?><a href="expenses.php">Cancel</a><?php endif; ?>
+    </div>
   </form>
 </div>
 
@@ -123,8 +125,8 @@ require '../includes/header.php';
   <?php $total = 0; ?>
   <?php while ($x = mysqli_fetch_assoc($expenses)): $total += $x['amount']; ?>
     <tr>
-      <td><?= e($x['expense_date']) ?></td>
-      <td><?= e($x['voucher_no']) ?></td>
+      <td class="nowrap"><?= e($x['expense_date']) ?></td>
+      <td class="nowrap"><?= e($x['voucher_no']) ?></td>
       <td><?= e($x['fund_name']) ?></td>
       <td><?= e($x['category_name']) ?></td>
       <td><?= e($x['description']) ?></td>

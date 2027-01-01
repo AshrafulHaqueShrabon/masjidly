@@ -42,6 +42,10 @@ require '../includes/header.php';
   <label>Find the giver (name or phone) <input type="search" name="search" value="<?= e($search) ?>"></label>
   <button type="submit">Search</button>
 </form>
+<?php if ($search !== '' && mysqli_num_rows($people) === 0): ?>
+  <div class="error">Nobody found for "<?= e($search) ?>". Check the spelling, or ask them to register first.
+    If you save now, the donation will be anonymous.</div>
+<?php endif; ?>
 
 <div class="card">
   <form method="post">
@@ -77,7 +81,7 @@ require '../includes/header.php';
     <label>Date <input type="date" name="donation_date" max="<?= date('Y-m-d') ?>" value="<?= date('Y-m-d') ?>" required></label>
     <label>Note (optional) <input name="note" maxlength="255"></label>
     <label>Address for the receipt (optional) <input name="address" maxlength="255"></label>
-    <button type="submit">Save and open the receipt</button>
+    <div class="actions"><button type="submit">Save and open the receipt</button></div>
   </form>
 </div>
 <?php require '../includes/footer.php'; ?>

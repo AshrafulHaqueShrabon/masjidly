@@ -67,7 +67,7 @@ require '../includes/header.php';
       <td class="number"><?= e($s['months_paid']) ?></td>
       <td class="number"><?= money($s['total_paid']) ?></td>
       <td><?= e($s['last_paid'] ?? 'Never') ?></td>
-      <td><?= $s['is_active'] ? 'Active' : 'Left' ?></td>
+      <td><span class="badge <?= $s['is_active'] ? 'active' : '' ?>"><?= $s['is_active'] ? 'Active' : 'Left' ?></span></td>
       <td>
         <a href="staff.php?edit=<?= e($s['user_id']) ?>#form">Edit</a>
         <form method="post" class="row-form">
@@ -101,8 +101,10 @@ require '../includes/header.php';
       <label>First password <input type="password" name="password" minlength="6" required></label>
       <label>Joining date <input type="date" name="joining_date" max="<?= date('Y-m-d') ?>" value="<?= date('Y-m-d') ?>" required></label>
     <?php endif; ?>
-    <button type="submit"><?= $edit ? 'Save changes' : 'Add staff member' ?></button>
-    <?php if ($edit): ?><a href="staff.php">Cancel</a><?php endif; ?>
+    <div class="actions">
+      <button type="submit"><?= $edit ? 'Save changes' : 'Add staff member' ?></button>
+      <?php if ($edit): ?><a href="staff.php">Cancel</a><?php endif; ?>
+    </div>
   </form>
 </div>
 <?php require '../includes/footer.php'; ?>

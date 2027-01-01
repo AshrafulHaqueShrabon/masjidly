@@ -63,7 +63,7 @@ require '../includes/header.php';
       <td class="number"><?= money($f['total_in']) ?></td>
       <td class="number"><?= money($f['total_out']) ?></td>
       <td class="number"><strong><?= money($f['balance']) ?></strong></td>
-      <td><?= $f['is_active'] ? 'Active' : 'Inactive' ?></td>
+      <td><span class="badge <?= $f['is_active'] ? 'active' : '' ?>"><?= $f['is_active'] ? 'Active' : 'Inactive' ?></span></td>
       <td>
         <a href="funds.php?edit=<?= e($f['fund_id']) ?>#form">Edit</a>
         <form method="post" class="row-form">
@@ -90,8 +90,10 @@ require '../includes/header.php';
     <label>Description <input name="description" maxlength="255" value="<?= e($edit['description'] ?? '') ?>"></label>
     <label>Target (Tk), optional
       <input type="number" name="target_amount" min="1" step="0.01" value="<?= e($edit['target_amount'] ?? '') ?>"></label>
-    <button type="submit"><?= $edit ? 'Save changes' : 'Create fund' ?></button>
-    <?php if ($edit): ?><a href="funds.php">Cancel</a><?php endif; ?>
+    <div class="actions">
+      <button type="submit"><?= $edit ? 'Save changes' : 'Create fund' ?></button>
+      <?php if ($edit): ?><a href="funds.php">Cancel</a><?php endif; ?>
+    </div>
   </form>
 </div>
 <?php require '../includes/footer.php'; ?>

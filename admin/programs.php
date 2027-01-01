@@ -84,8 +84,10 @@ require '../includes/header.php';
     <label>Speaker (optional) <input name="speaker" maxlength="100" value="<?= e($edit['speaker'] ?? '') ?>"></label>
     <label>Place (optional) <input name="location" maxlength="100" value="<?= e($edit['location'] ?? '') ?>"></label>
     <label>Description <textarea name="description" rows="3"><?= e($edit['description'] ?? '') ?></textarea></label>
-    <button type="submit"><?= $edit ? 'Save changes' : 'Post' ?></button>
-    <?php if ($edit): ?><a href="programs.php">Cancel</a><?php endif; ?>
+    <div class="actions">
+      <button type="submit"><?= $edit ? 'Save changes' : 'Post' ?></button>
+      <?php if ($edit): ?><a href="programs.php">Cancel</a><?php endif; ?>
+    </div>
   </form>
 </div>
 <?php require '../includes/footer.php'; ?>

@@ -56,7 +56,7 @@ SELECT user_id, email FROM users WHERE role = 'admin';
 | **Visitor** (no login) | Home page, fund progress, iftar calendar, public report |
 | **Member** | The same, plus their own donations, receipts and yearly statement, and pledging iftar |
 | **Staff** | The same as a member. Admins also keep their designation, salary and joining date |
-| **Admin** | Everything in the second menu: money, staff, salaries, jamaat times, programs, Ramadan, user roles |
+| **Admin** | Everything in the admin menu: money, staff, salaries, jamaat times, programs, Ramadan, user roles |
 
 Anyone who registers becomes a member. An admin can make a member an admin on the **Users** page.
 

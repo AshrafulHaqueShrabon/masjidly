@@ -23,7 +23,7 @@ $title = 'Donations';
 require '../includes/header.php';
 ?>
 <h1>Donations</h1>
-<p><a href="donation_add.php">Record a donation</a></p>
+<p><a class="button" href="donation_add.php">Record a donation</a></p>
 
 <form method="get" class="filter">
   <label>From <input type="date" name="from" value="<?= e($from) ?>" required></label>

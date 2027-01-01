@@ -33,27 +33,26 @@ $programs = run("SELECT title, program_type, description, speaker, location,
 $title = 'Home';
 require 'includes/header.php';
 ?>
-<h1>Assalamualaikum</h1>
-
-<div class="two-columns">
-  <div class="card">
-    <h2>Jamaat times today</h2>
-    <table>
-      <?php while ($t = mysqli_fetch_assoc($times)): ?>
-        <tr><td><?= e(label($t['prayer'])) ?></td><td><?= e($t['jamaat']) ?></td></tr>
-      <?php endwhile; ?>
-    </table>
+<section class="hero">
+  <h1>Assalamualaikum</h1>
+  <h2>Jamaat times today</h2>
+  <ul class="arches">
+    <?php while ($t = mysqli_fetch_assoc($times)): ?>
+      <li><?= e(label($t['prayer'])) ?> <strong><?= e($t['jamaat']) ?></strong></li>
+    <?php endwhile; ?>
+  </ul>
+  <div class="changes">
     <?php while ($c = mysqli_fetch_assoc($changes)): ?>
       <p>From <?= e($c['starts']) ?>: <?= e(label($c['prayer'])) ?> at <strong><?= e($c['jamaat']) ?></strong></p>
     <?php endwhile; ?>
   </div>
+</section>
 
-  <div class="card">
-    <h2>Notices</h2>
-    <?php while ($n = mysqli_fetch_assoc($notices)): ?>
-      <p><strong><?= e($n['title']) ?></strong> (<?= e($n['posted']) ?>)<br><?= e($n['description']) ?></p>
-    <?php endwhile; ?>
-  </div>
+<div class="card notices">
+  <h2>Notices</h2>
+  <?php while ($n = mysqli_fetch_assoc($notices)): ?>
+    <p><strong><?= e($n['title']) ?></strong> (<?= e($n['posted']) ?>)<br><?= e($n['description']) ?></p>
+  <?php endwhile; ?>
 </div>
 
 <h2>Upcoming programs</h2>

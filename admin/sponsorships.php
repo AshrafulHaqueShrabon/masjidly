@@ -84,7 +84,7 @@ require '../includes/header.php';
       <td><?= e($p['greg_date']) ?></td>
       <td class="number"><?= e($p['people_covered']) ?></td>
       <td class="number"><?= money($p['pledged_amount']) ?></td>
-      <td><?= e(label($p['status'])) ?></td>
+      <td><span class="badge <?= e($p['status']) ?>"><?= e(label($p['status'])) ?></span></td>
       <td>
         <?php if ($p['status'] === 'paid'): ?>
           <?= e($p['paid_by']) ?>, <a href="../receipt.php?id=<?= e($p['donation_id']) ?>">receipt</a>

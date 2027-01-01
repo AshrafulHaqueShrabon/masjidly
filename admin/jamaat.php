@@ -67,8 +67,10 @@ require '../includes/header.php';
     <?php endif; ?>
     <label>Jamaat time <input type="time" name="jamaat_time" value="<?= e(substr($edit['jamaat_time'] ?? '', 0, 5)) ?>" required></label>
     <label>Note (optional) <input name="note" maxlength="100" value="<?= e($edit['note'] ?? '') ?>"></label>
-    <button type="submit">Save</button>
-    <?php if ($edit): ?><a href="jamaat.php">Cancel</a><?php endif; ?>
+    <div class="actions">
+      <button type="submit">Save</button>
+      <?php if ($edit): ?><a href="jamaat.php">Cancel</a><?php endif; ?>
+    </div>
   </form>
 </div>
 
