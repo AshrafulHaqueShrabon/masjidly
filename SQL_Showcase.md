@@ -38,7 +38,7 @@ SHOW FULL TABLES;
 DESCRIBE users;
 ```
 
-**0.3 Every foreign key in the database (13 rows)**
+**0.3 Every foreign key in the database (14 rows)**
 ```sql
 SELECT table_name, column_name, referenced_table_name, referenced_column_name
 FROM information_schema.key_column_usage
@@ -514,12 +514,13 @@ GROUP BY r.day_id, r.day_number, r.greg_date, r.expected_people
 ORDER BY r.day_number;
 ```
 
-**8.3 Every pledge and who paid it (the payer comes from the linked donation)**
+**8.3 Every pledge, who made it, and who paid it (the payer comes from the linked donation)**
 ```sql
 SELECT r.day_number, s.people_covered, s.pledged_amount, s.status,
-       s.donation_id, u.full_name AS paid_by
+       p.full_name AS pledged_by, s.donation_id, u.full_name AS paid_by
 FROM iftar_sponsorships s
 JOIN ramadan_days r   ON r.day_id = s.day_id
+LEFT JOIN users p     ON p.user_id = s.pledged_by
 LEFT JOIN donations d ON d.donation_id = s.donation_id
 LEFT JOIN users u     ON u.user_id = d.donor_id
 ORDER BY r.day_number;

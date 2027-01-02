@@ -51,13 +51,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $year = $_GET['year'] ?? run_one("SELECT MAX(hijri_year) AS y FROM ramadan_days")['y'];
 $years = run("SELECT DISTINCT hijri_year FROM ramadan_days ORDER BY hijri_year DESC");
 
-// A paid pledge points to its donation, and that donation knows who paid
+// users is joined twice: u is who paid (from the linked donation), p is the account that pledged
 $pledges = run("SELECT s.sponsorship_id, r.day_number, r.greg_date, s.people_covered, s.pledged_amount, s.status,
-                       s.donation_id, COALESCE(u.full_name, 'Anonymous') AS paid_by
+                       s.donation_id, COALESCE(u.full_name, 'Anonymous') AS paid_by,
+                       s.pledged_by, p.full_name AS pledger, p.email AS pledger_email
                 FROM iftar_sponsorships s
                 JOIN ramadan_days r   ON r.day_id = s.day_id
                 LEFT JOIN donations d ON d.donation_id = s.donation_id
                 LEFT JOIN users u     ON u.user_id = d.donor_id
+                LEFT JOIN users p     ON p.user_id = s.pledged_by
                 WHERE r.hijri_year = ?
                 ORDER BY r.day_number, s.sponsorship_id", [$year]);
 $people = run("SELECT user_id, full_name FROM users ORDER BY full_name");
@@ -76,12 +78,16 @@ require '../includes/header.php';
   <button type="submit">Show</button>
 </form>
 
+<?php if (mysqli_num_rows($pledges) === 0): ?>
+  <p>No pledges for this Ramadan yet. To pledge for a day, open the <a href="../iftar_calendar.php">Iftar calendar</a>. The pledge then appears here.</p>
+<?php else: ?>
 <table>
-  <tr><th>Day</th><th>Date</th><th class="number">People</th><th class="number">Amount</th><th>Status</th><th>Who paid, and how</th></tr>
+  <tr><th>Day</th><th>Date</th><th>Pledged by</th><th class="number">People</th><th class="number">Amount</th><th>Status</th><th>Who paid, and how</th></tr>
   <?php while ($p = mysqli_fetch_assoc($pledges)): ?>
     <tr>
       <td><?= e($p['day_number']) ?></td>
-      <td><?= e($p['greg_date']) ?></td>
+      <td class="nowrap"><?= e($p['greg_date']) ?></td>
+      <td><?= e($p['pledger'] ?? 'Not recorded') ?><br><small><?= e($p['pledger_email']) ?></small></td>
       <td class="number"><?= e($p['people_covered']) ?></td>
       <td class="number"><?= money($p['pledged_amount']) ?></td>
       <td><span class="badge <?= e($p['status']) ?>"><?= e(label($p['status'])) ?></span></td>
@@ -95,7 +101,7 @@ require '../includes/header.php';
             <select name="donor_id" aria-label="Who paid">
               <option value="">Anonymous</option>
               <?php foreach ($people as $u): // foreach, because the same list is used on every row ?>
-                <option value="<?= e($u['user_id']) ?>"><?= e($u['full_name']) ?></option>
+                <option value="<?= e($u['user_id']) ?>" <?= $u['user_id'] == $p['pledged_by'] ? 'selected' : '' ?>><?= e($u['full_name']) ?></option>
               <?php endforeach; ?>
             </select>
             <select name="method" aria-label="Method">
@@ -116,4 +122,5 @@ require '../includes/header.php';
     </tr>
   <?php endwhile; ?>
 </table>
+<?php endif; ?>
 <?php require '../includes/footer.php'; ?>

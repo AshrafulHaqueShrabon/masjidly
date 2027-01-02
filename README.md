@@ -237,7 +237,7 @@ To show that nobody can be paid twice, run query **6.5** from [SQL_Showcase.md](
 | 5 | **Programs**: post a waz without a date | Refused: *A program needs a date and time. Only a notice has none.* |
 | 6 | Add a future date and post it again | It appears on **Home** |
 | 7 | In the private window, open **Iftar calendar** and pledge day 4 for 50 people, Tk 4000 | *Your pledge for day 4 is saved...* The day now needs 100 more people |
-| 8 | As admin, open **Iftar pledges**, choose Nusrat on that pledge and press **Mark paid** | *Paid. The money is in the Ramadan Iftar fund.* |
+| 8 | As admin, open **Iftar pledges**, check that the pledge came from Nusrat and press **Mark paid** | *Paid. The money is in the Ramadan Iftar fund.* |
 | 9 | Click **receipt** on that pledge | The pledge is now a real donation with a receipt |
 | 10 | Open **Report**, set the year to 2026 and the month to December 2026 | The four tables, without needing a login |
 | 11 | As admin, click **Download CSV** on that page | The same month as an Excel file |
@@ -305,14 +305,14 @@ To show that nobody can be paid twice, run query **6.5** from [SQL_Showcase.md](
 
 - **How does the home page know today's time?** For each prayer it takes the row with the latest start date that is not in the future.
 - **Why is a transaction needed for a pledge?** Marking it as paid adds a donation **and** updates the pledge. If one fails, both are undone.
-- **Who made a pledge?** A pledge stores the day, people and amount. The giver is recorded on the donation when the pledge is paid.
+- **Who made a pledge?** The account that pledged is saved in `pledged_by`, so the admin sees the name and email before confirming. Who actually paid is recorded on the donation, because it can be someone else.
 - **Why `UNION ALL` in the report?** Income and spending are in three tables. It stacks them into one list that can be grouped by month.
 
 ---
 
 ## Database
 
-10 tables and 1 view. Run query **0.3** in [SQL_Showcase.md](SQL_Showcase.md) to list all 13 foreign keys.
+10 tables and 1 view. Run query **0.3** in [SQL_Showcase.md](SQL_Showcase.md) to list all 14 foreign keys.
 
 | Table | What one row is | Primary key | Foreign keys |
 |---|---|---|---|
@@ -325,7 +325,7 @@ To show that nobody can be paid twice, run query **6.5** from [SQL_Showcase.md](
 | `jamaat_times` | A prayer's time from a start date | `jamaat_id` | `set_by` |
 | `programs` | A program or a notice | `program_id` | `posted_by` |
 | `ramadan_days` | One day of Ramadan | `day_id` | |
-| `iftar_sponsorships` | A pledge for one day | `sponsorship_id` | `day_id`, `donation_id` |
+| `iftar_sponsorships` | A pledge for one day | `sponsorship_id` | `day_id`, `pledged_by`, `donation_id` |
 | `fund_balances` (view) | Money in, money out and balance of a fund | | |
 
 ---

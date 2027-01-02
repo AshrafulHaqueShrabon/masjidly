@@ -13,7 +13,7 @@ $is_admin = ($_SESSION['role'] ?? '') === 'admin';
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($title ?? 'Masjidly') ?> | Masjidly</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='7' fill='%230a3a30'/%3E%3Cpath d='M6.5 27V20.5A19 19 0 0 1 16 4A19 19 0 0 1 25.5 20.5V27' stroke='%23e8c680' stroke-width='2.6'/%3E%3Cpath d='M12 27V20.9A8 8 0 0 1 16 14A8 8 0 0 1 20 20.9V27' stroke='%23e8c680' stroke-width='2.2' stroke-opacity='.75'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/masjidly/style.css?v=7">
+  <link rel="stylesheet" href="/masjidly/style.css?v=8">
 </head>
 <body<?= $is_admin ? ' class="has-menu"' : '' ?>>
 <header>

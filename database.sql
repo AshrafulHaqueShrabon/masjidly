@@ -167,6 +167,7 @@ CREATE TABLE ramadan_days (
 CREATE TABLE iftar_sponsorships (
   sponsorship_id INT AUTO_INCREMENT PRIMARY KEY,
   day_id         INT NOT NULL,
+  pledged_by     INT NULL,                       -- the account that made the pledge
   people_covered INT NOT NULL,
   pledged_amount DECIMAL(10,2) NOT NULL,
   status         ENUM('pledged', 'paid', 'cancelled') NOT NULL DEFAULT 'pledged',
@@ -176,6 +177,7 @@ CREATE TABLE iftar_sponsorships (
   CHECK (pledged_amount > 0),
   CHECK ((status = 'paid') = (donation_id IS NOT NULL)),
   FOREIGN KEY (day_id)      REFERENCES ramadan_days(day_id),
+  FOREIGN KEY (pledged_by)  REFERENCES users(user_id),
   FOREIGN KEY (donation_id) REFERENCES donations(donation_id)
 );
 
@@ -571,18 +573,18 @@ INSERT INTO ramadan_days (day_id, hijri_year, day_number, greg_date, expected_pe
   (29, 1448, 29, '2027-03-08', 150),
   (30, 1448, 30, '2027-03-09', 150);
 
-INSERT INTO iftar_sponsorships (sponsorship_id, day_id, people_covered, pledged_amount, status, donation_id) VALUES
-  (1, 1, 150, 12000, 'paid', 97),
-  (2, 5, 100, 8000, 'paid', 99),
-  (3, 5, 50, 4000, 'pledged', NULL),
-  (4, 10, 30, 2400, 'pledged', NULL),
-  (5, 10, 60, 4800, 'paid', 101),
-  (6, 15, 150, 12000, 'paid', 127),
-  (7, 27, 150, 12000, 'pledged', NULL),
-  (8, 27, 100, 8000, 'pledged', NULL),
-  (9, 20, 75, 6000, 'cancelled', NULL),
-  (10, 2, 150, 12000, 'paid', 123),
-  (11, 3, 150, 12000, 'paid', 124),
-  (12, 12, 120, 9600, 'pledged', NULL),
-  (13, 19, 100, 8000, 'pledged', NULL),
-  (14, 21, 75, 6000, 'pledged', NULL);
+INSERT INTO iftar_sponsorships (sponsorship_id, day_id, pledged_by, people_covered, pledged_amount, status, donation_id) VALUES
+  (1, 1, 6, 150, 12000, 'paid', 97),
+  (2, 5, 8, 100, 8000, 'paid', 99),
+  (3, 5, 7, 50, 4000, 'pledged', NULL),
+  (4, 10, 4, 30, 2400, 'pledged', NULL),
+  (5, 10, 5, 60, 4800, 'paid', 101),
+  (6, 15, 13, 150, 12000, 'paid', 127),
+  (7, 27, 6, 150, 12000, 'pledged', NULL),
+  (8, 27, 13, 100, 8000, 'pledged', NULL),
+  (9, 20, 14, 75, 6000, 'cancelled', NULL),
+  (10, 2, 10, 150, 12000, 'paid', 123),
+  (11, 3, 11, 150, 12000, 'paid', 124),
+  (12, 12, 9, 120, 9600, 'pledged', NULL),
+  (13, 19, 12, 100, 8000, 'pledged', NULL),
+  (14, 21, 4, 75, 6000, 'pledged', NULL);

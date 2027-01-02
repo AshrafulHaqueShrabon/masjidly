@@ -11,8 +11,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$day || $_POST['people'] < 1 || $_POST['amount'] <= 0) {
         go('iftar_calendar.php', 'Enter how many people and the amount.', 'error');
     }
-    run("INSERT INTO iftar_sponsorships (day_id, people_covered, pledged_amount) VALUES (?, ?, ?)",
-        [$_POST['day_id'], $_POST['people'], $_POST['amount']]);
+    run("INSERT INTO iftar_sponsorships (day_id, pledged_by, people_covered, pledged_amount) VALUES (?, ?, ?, ?)",
+        [$_POST['day_id'], $_SESSION['user_id'], $_POST['people'], $_POST['amount']]);
     go('iftar_calendar.php', 'Your pledge for day ' . $day['day_number'] . ' is saved. Please pay the committee.');
 }
 
