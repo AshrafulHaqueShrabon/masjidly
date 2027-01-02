@@ -1,32 +1,28 @@
-/* Masjidly: the only stylesheet.
-   Order: colours and fonts, page frame, menus, home page, text, tables, forms, small parts, small screens, printing. */
-
-/* ---------- Colours, fonts and the drawings ---------- */
+/* colours and fonts */
 :root {
-  --ink: #17312a;      /* text */
-  --muted: #586d65;    /* quieter text */
-  --green: #12594a;    /* links and buttons */
-  --deep: #0a3a30;     /* header and the home band */
-  --mint: #e5f1eb;     /* soft green */
-  --paper: #f4f7f5;    /* page background */
-  --line: #dbe5df;     /* borders */
-  --gold: #e8c680;     /* accent on dark green */
-  --brass: #b5853a;    /* accent on white */
+  --ink: #17312a;
+  --muted: #586d65;
+  --green: #12594a;
+  --deep: #0a3a30;
+  --mint: #e5f1eb;
+  --paper: #f4f7f5;
+  --line: #dbe5df;
+  --gold: #e8c680;
+  --brass: #b5853a;
   --red: #a3322a;
 
-  /* Fonts that Windows and Mac already have, so the site looks right without internet */
   --display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --text: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 
-  /* Eight-point stars, as on mosque tiles */
+  /* star pattern */
   --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='57' height='57' viewBox='0 0 56.57 56.57'%3E%3Cpath d='M56.57 28.28L48.28 36.57V48.28H36.57L28.28 56.57L20 48.28H8.28V36.57L0 28.28L8.28 20V8.28H20L28.28 0L36.57 8.28H48.28V20Z' fill='none' stroke='%23e8c680' stroke-opacity='.17'/%3E%3C/svg%3E");
-  /* The logo: a mosque gate, three pointed arches inside each other */
+  /* logo */
   --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 80' fill='none' stroke='%23e8c680'%3E%3Cpath d='M3 80V53.2A58 58 0 0 1 32 3A58 58 0 0 1 61 53.2V80' fill='%230a3a30' stroke-width='5'/%3E%3Cpath d='M13 80V53.9A38 38 0 0 1 32 21A38 38 0 0 1 51 53.9V80' stroke-width='4' stroke-opacity='.8'/%3E%3Cpath d='M23 80V54.6A18 18 0 0 1 32 39A18 18 0 0 1 41 54.6V80' stroke-width='3.5' stroke-opacity='.6'/%3E%3C/svg%3E");
-  /* A pointed arch, like a mihrab */
+  /* arch */
   --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M1 129V58C1 40 11 32 26 23C38 16 46 11 50 1C54 11 62 16 74 23C89 32 99 40 99 58V129Z' fill='%23ffffff' fill-opacity='.07' stroke='%23e8c680' stroke-opacity='.75' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
 
-/* ---------- Page frame ---------- */
+/* layout */
 * { box-sizing: border-box; }
 body {
   margin: 0; min-height: 100vh;
@@ -35,7 +31,6 @@ body {
   font: 15px/1.55 var(--text);
 }
 
-/* main has an empty column on each side; only the green band on the home page fills all three */
 main {
   display: grid; align-content: start; min-width: 0;
   grid-template-columns: minmax(20px, 1fr) minmax(0, 1120px) minmax(20px, 1fr);
@@ -46,10 +41,10 @@ main > button { justify-self: start; }
 
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 20px; border-top: 1px solid var(--line); }
 
-/* ---------- Top menu ---------- */
+/* top menu */
 header {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px;
-  min-height: 57px; padding: 8px 28px;   /* 57px = one star tile, so the pattern runs on into the home band */
+  min-height: 57px; padding: 8px 28px;
   background: var(--deep) var(--stars);
 }
 header .brand {
@@ -62,7 +57,7 @@ header nav a { padding: 6px 12px; border-radius: 8px; color: #dcebe4; text-decor
 header nav a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
 header nav a[aria-current] { color: var(--gold); }
 
-/* ---------- Admin menu: a column on the left on wide screens ---------- */
+/* admin menu */
 .admin-menu { background: #fff; border-bottom: 1px solid var(--line); }
 .admin-menu > div { display: flex; flex-wrap: wrap; gap: 2px; padding: 8px 20px; }
 .admin-menu span { display: none; }
@@ -81,7 +76,7 @@ body.has-menu { grid-template-rows: auto auto 1fr auto; }
   .admin-menu span { display: block; margin: 14px 11px 4px; color: var(--muted); font-size: 13px; }
 }
 
-/* ---------- Home page: the green band with the arches ---------- */
+/* home page */
 main > .hero {
   grid-column: 1 / -1; padding: 48px 24px 44px; text-align: center; color: #dcebe4;
   background: linear-gradient(rgba(10, 58, 48, 0), var(--deep) 92%), var(--stars) var(--deep);
@@ -102,7 +97,7 @@ main > .hero {
 .notices p { margin: 0; color: var(--muted); }
 .notices strong { color: var(--ink); }
 
-/* ---------- Text ---------- */
+/* text */
 h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.2; color: var(--deep); text-wrap: balance; }
 h1 { margin: 34px 0 18px; font-size: 34px; }
 h2 { margin: 36px 0 14px; font-size: 23px; }
@@ -111,7 +106,7 @@ a { color: var(--green); text-underline-offset: 3px; text-decoration-color: #9fc
 a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 
-/* ---------- Cards ---------- */
+/* cards */
 .card { margin: 24px 0 0; padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
 .card > h1, .card > h2:first-child, h1 + .card { margin-top: 0; }
 .card + .filter, .card + table { margin-top: 28px; }
@@ -122,14 +117,14 @@ a:hover { text-decoration-color: currentColor; }
 .two-columns .card p { margin: 10px 0 0; color: var(--muted); }
 .two-columns .card p strong { color: var(--ink); }
 
-/* the four numbers on the dashboard */
+/* dashboard boxes */
 .boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .boxes .card { margin: 0; padding: 20px; color: var(--muted); }
 .boxes strong { display: block; margin-top: 8px; color: var(--ink); font: 25px/1.2 var(--display); white-space: nowrap; }
 .boxes .card:first-child { background: var(--deep) var(--stars); border-color: var(--deep); color: #dcebe4; }
 .boxes .card:first-child strong { color: #fff; }
 
-/* ---------- Tables ---------- */
+/* tables */
 table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
 th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid #e9efeb; }
 th { position: sticky; top: 0; z-index: 1; background: #fafcfb; color: var(--muted); font-size: 13.5px; font-weight: 600; border-bottom-color: var(--line); }
@@ -139,7 +134,7 @@ tr:last-child > td { border-bottom: 0; }
 tr:last-child > td:first-child { border-bottom-left-radius: 13px; }
 tr:last-child > td:last-child { border-bottom-right-radius: 13px; }
 tr:hover > td { background: #f8fbf9; }
-tr:first-child:last-child > th { border-bottom: 0; }   /* a table without rows */
+tr:first-child:last-child > th { border-bottom: 0; }
 tr:first-child:last-child > th:first-child { border-bottom-left-radius: 13px; }
 tr:first-child:last-child > th:last-child { border-bottom-right-radius: 13px; }
 .nowrap { white-space: nowrap; }
@@ -149,7 +144,7 @@ tr:first-child:last-child > th:last-child { border-bottom-right-radius: 13px; }
 .card th { position: static; }
 .card tr > th, .card tr:last-child > td { border-radius: 0 !important; }
 
-/* headings that sort the table when clicked (sort.js). The arrow shows the order */
+/* sort buttons */
 th button { display: inline-flex; align-items: center; gap: 5px; min-height: 0; padding: 0; background: none; border: 0; border-radius: 4px; color: inherit; font: inherit; }
 th button:hover, th[aria-sort] button { background: none; color: var(--green); }
 th button::after { content: "\2195"; font-size: 12px; line-height: 1; opacity: .45; }
@@ -162,7 +157,7 @@ th.number button { flex-direction: row-reverse; }
 .badge.active, .badge.paid { background: var(--mint); color: var(--green); }
 .badge.pledged { background: #fbf0d9; color: #76500f; }
 
-/* ---------- Forms ---------- */
+/* forms */
 label { font-size: 14px; font-weight: 600; }
 input, select, textarea {
   display: block; width: 100%; margin-top: 6px; padding: 9px 12px;
@@ -179,20 +174,19 @@ button, .button {
 }
 button:hover, .button:hover { background: var(--deep); border-color: var(--deep); }
 
-/* a form in a card: fields side by side, as many as fit */
 .card form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px 20px; align-items: start; }
 .card form > p { align-self: end; margin: 0; color: var(--muted); font-size: 14px; }
 .card label:has(textarea), .actions { grid-column: 1 / -1; }
 .actions { display: flex; align-items: center; gap: 18px; }
 
-/* filters on one line above a table */
+/* filters */
 form.filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 0 0 20px; }
 .filter input, .filter select { width: auto; min-width: 110px; }
 .filter a { padding: 10px 0; }
 main > .filter:first-child { margin-top: 34px; }
 .card .filter { margin: 0; }
 
-/* buttons and fields inside a table row: quiet, so the numbers stand out */
+/* buttons in tables */
 td:has(.row-form) { white-space: nowrap; }
 .row-form { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 0 4px; }
 td > .row-form:first-child { margin-left: 0; }
@@ -206,20 +200,20 @@ td small { color: var(--muted); font-size: 13px; }
 .row-form button.delete { color: var(--red); border-color: #e4c8c5; }
 .row-form button.delete:hover { background: #fbeceb; border-color: var(--red); }
 
-/* ---------- Progress bars ---------- */
+/* progress bar */
 progress { display: block; width: 100%; height: 12px; appearance: none; border: 0; border-radius: 12px; overflow: hidden; background: var(--mint); }
 progress::-webkit-progress-bar { background: var(--mint); }
 progress::-webkit-progress-value { background: linear-gradient(90deg, var(--green), #2c8a72); border-radius: 12px; }
 progress::-moz-progress-bar { background: var(--green); border-radius: 12px; }
 
-/* ---------- Messages ---------- */
+/* messages */
 .error, .success { margin: 24px 0 0; padding: 12px 16px; border: 1px solid; border-radius: 10px; }
 .error { background: #fdf1f0; border-color: #ecc9c6; color: var(--red); }
 .success { background: var(--mint); border-color: #bcdacd; color: var(--green); }
 h1 + .error { margin: 0 0 20px; }
 .filter + .error { margin: 0; }
 
-/* ---------- Log in, register and the receipt ---------- */
+/* login, register and receipt */
 .login-box, .receipt { position: relative; width: 100%; margin: 48px auto 0; overflow: hidden; }
 .login-box { max-width: 420px; padding: 122px 32px 28px; }
 .receipt { max-width: 640px; padding: 100px 36px 32px; }
@@ -240,8 +234,8 @@ h1 + .error { margin: 0 0 20px; }
 .receipt tr:last-child > th { border-bottom: 0; }
 .receipt td strong { font: 24px/1.2 var(--display); }
 
-/* ---------- Small screens ---------- */
-@media (max-width: 1000px) {   /* wide tables scroll sideways inside their own box */
+/* small screens */
+@media (max-width: 1000px) {
   table { display: block; overflow-x: auto; }
   tbody { display: table; width: 100%; }
   td:nth-child(-n+2) { white-space: nowrap; }
@@ -270,7 +264,7 @@ h1 + .error { margin: 0 0 20px; }
 }
 @media (max-width: 400px) { .boxes { grid-template-columns: 1fr; } }
 
-/* ---------- Printing a receipt, statement or report: no menus and no forms ---------- */
+/* print */
 @media print {
   header, .admin-menu, footer, form, .no-print { display: none !important; }
   body, body.has-menu, main { display: block; background: #fff; }

@@ -8,8 +8,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     mysqli_stmt_execute($stmt);
     $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
-    if ($user && password_verify($_POST['password'], $user['password_hash'])) {   // compares with the stored hash
-        if ($user['role'] === 'staff' && !$user['is_active']) {   // staff who left cannot log in
+    if ($user && password_verify($_POST['password'], $user['password_hash'])) {   // check password
+        if ($user['role'] === 'staff' && !$user['is_active']) {
             $error = 'This staff account is no longer active.';
         } else {
             $_SESSION['user_id'] = $user['user_id'];

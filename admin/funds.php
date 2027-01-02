@@ -1,5 +1,5 @@
 <?php
-// Feature 1: add, edit, activate / deactivate and delete funds.
+// manage funds
 require '../includes/db.php';
 admin_only();
 
@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fund_id = $_POST['fund_id'] ?? 0;
 
     if ($action === 'save') {
-        $target = $_POST['target_amount'] === '' ? null : $_POST['target_amount'];   // empty -> NULL
+        $target = $_POST['target_amount'] === '' ? null : $_POST['target_amount'];
         try {
             if ($fund_id == 0) {
                 run("INSERT INTO funds (fund_name, description, target_amount) VALUES (?, ?, ?)",
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         go('funds.php', 'Fund saved.');
     }
 
-    if ($action === 'switch') {   // active -> inactive, inactive -> active
+    if ($action === 'switch') {   // on / off
         run("UPDATE funds SET is_active = 1 - is_active WHERE fund_id = ?", [$fund_id]);
         go('funds.php', 'Fund status changed.');
     }
@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'delete') {
         try {
             run("DELETE FROM funds WHERE fund_id = ?", [$fund_id]);
-        } catch (mysqli_sql_exception $ex) {   // a foreign key still points to this fund
+        } catch (mysqli_sql_exception $ex) {   // fund is in use
             go('funds.php', 'This fund has transactions, so it cannot be deleted. Deactivate it instead.', 'error');
         }
         go('funds.php', 'Fund deleted.');
@@ -44,7 +44,7 @@ $funds = run("SELECT f.fund_id, f.fund_name, f.target_amount, f.is_active,
               JOIN fund_balances b ON b.fund_id = f.fund_id
               ORDER BY f.fund_name");
 
-// funds.php?edit=3 puts fund 3 into the form
+// fund to edit
 $edit = isset($_GET['edit']) ? run_one("SELECT * FROM funds WHERE fund_id = ?", [$_GET['edit']]) : null;
 
 $title = 'Funds';

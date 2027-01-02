@@ -1,6 +1,5 @@
 <?php
-// Marks the menu link of the page that is open, so style.css can highlight it.
-// Example: here('staff.php', 'salary_history.php')
+// mark the current page in the menu
 function here(...$files) {
     return in_array(basename($_SERVER['PHP_SELF']), $files) ? ' aria-current="page"' : '';
 }
@@ -59,5 +58,5 @@ $is_admin = ($_SESSION['role'] ?? '') === 'admin';
 <main>
 <?php if (isset($_SESSION['message'])): ?>
   <div class="<?= e($_SESSION['kind']) ?>"><?= e($_SESSION['message']) ?></div>
-  <?php unset($_SESSION['message'], $_SESSION['kind']);   // show it only once ?>
+  <?php unset($_SESSION['message'], $_SESSION['kind']); ?>
 <?php endif; ?>

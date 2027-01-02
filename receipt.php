@@ -1,11 +1,9 @@
 <?php
-// Feature 2: one donation receipt, ready to print.
-// Admins can open any receipt; everyone else only their own.
+// donation receipt
 require 'includes/db.php';
 login_only();
 
-// users is joined twice: once for the donor, once for the admin who recorded it.
-// The receipt number is not stored. It is built from donation_id: 102 -> MSJ-000102
+// users joined twice: donor and admin
 $r = run_one("SELECT CONCAT('MSJ-', LPAD(d.donation_id, 6, '0')) AS receipt_no,
                      DATE_FORMAT(d.donation_date, '%d %M %Y') AS date,
                      d.amount, d.method, d.donation_type, d.note, d.address, d.donor_id,

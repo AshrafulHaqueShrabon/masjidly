@@ -1,8 +1,8 @@
 <?php
-// Feature 3: how close each fund is to its target. Anyone can open this page.
+// fund progress
 require 'includes/db.php';
 
-// Funds without a target are left out
+// only funds with a target
 $funds = run("SELECT f.fund_name, f.target_amount,
                      COALESCE(SUM(d.amount), 0) AS raised,
                      ROUND(COALESCE(SUM(d.amount), 0) * 100 / f.target_amount, 1) AS percent

@@ -1,5 +1,5 @@
 <?php
-// Feature 6: every salary paid to one staff member. Opened from the Staff page.
+// salary history of one staff
 require '../includes/db.php';
 admin_only();
 
@@ -9,7 +9,7 @@ if (!$person) {
     go('staff.php', 'That staff member was not found.', 'error');
 }
 
-// users again, this time to get the name of the admin who paid
+// all payments
 $payments = run("SELECT DATE_FORMAT(p.salary_month, '%M %Y') AS month, p.paid_on, f.fund_name,
                         admin.full_name AS paid_by, p.amount
                  FROM salary_payments p

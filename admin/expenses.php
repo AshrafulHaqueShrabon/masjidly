@@ -1,6 +1,5 @@
 <?php
-// Feature 4: list, filter, add, edit and delete expenses.
-// Rule: an expense can never be larger than the money left in its fund.
+// expenses
 require '../includes/db.php';
 admin_only();
 
@@ -10,12 +9,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         go('expenses.php', 'Expense deleted. Its money is back in the fund.');
     }
 
-    // action = save: expense_id 0 means a new expense
+    // save, 0 = new
     $id      = $_POST['expense_id'];
     $back    = $id == 0 ? 'expenses.php' : "expenses.php?edit=$id";
-    $voucher = $_POST['voucher_no'] === '' ? null : $_POST['voucher_no'];   // empty -> NULL
+    $voucher = $_POST['voucher_no'] === '' ? null : $_POST['voucher_no'];
 
-    // How much can this fund pay? When editing, the old amount is given back first.
+    // money left in the fund
     $left = run_one("SELECT balance FROM fund_balances WHERE fund_id = ?", [$_POST['fund_id']])['balance'] ?? 0;
     $old  = run_one("SELECT amount FROM expenses WHERE expense_id = ? AND fund_id = ?", [$id, $_POST['fund_id']]);
     $left = $left + ($old['amount'] ?? 0);
@@ -39,14 +38,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 [$_POST['fund_id'], $_POST['category_id'], $_POST['amount'], $_POST['expense_date'],
                  $voucher, $_POST['description'], $id]);
         }
-    } catch (mysqli_sql_exception $ex) {   // voucher_no is UNIQUE
+    } catch (mysqli_sql_exception $ex) {   // voucher already used
         go($back, 'Not saved: that voucher number is already used.', 'error');
     }
     go('expenses.php', 'Expense saved.');
 }
 
-// Filters from the address. 0 = all.
-$from        = $_GET['from'] ?? date('Y-01-01');   // the start of this year
+// filters, 0 = all
+$from        = $_GET['from'] ?? date('Y-01-01');
 $to          = $_GET['to'] ?? date('Y-m-d');
 $fund_id     = $_GET['fund_id'] ?? 0;
 $category_id = $_GET['category_id'] ?? 0;
@@ -64,7 +63,7 @@ $expenses = run("SELECT e.expense_id, e.expense_date, e.voucher_no, f.fund_name,
 $funds      = run("SELECT fund_id, fund_name, balance FROM fund_balances ORDER BY fund_name");
 $categories = run("SELECT category_id, category_name FROM expense_categories ORDER BY category_name");
 
-// expenses.php?edit=12 puts expense 12 into the form
+// expense to edit
 $edit = isset($_GET['edit']) ? run_one("SELECT * FROM expenses WHERE expense_id = ?", [$_GET['edit']]) : null;
 
 $title = 'Expenses';
@@ -78,7 +77,7 @@ require '../includes/header.php';
   <label>Fund
     <select name="fund_id">
       <option value="0">All funds</option>
-      <?php foreach ($funds as $f): // foreach, because this list is used again in the form below ?>
+      <?php foreach ($funds as $f): ?>
         <option value="<?= e($f['fund_id']) ?>" <?= $f['fund_id'] == $fund_id ? 'selected' : '' ?>><?= e($f['fund_name']) ?></option>
       <?php endforeach; ?>
     </select></label>

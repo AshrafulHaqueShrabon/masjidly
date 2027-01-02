@@ -1,9 +1,9 @@
 <?php
-// Feature 3: the logged-in user's own donations and yearly totals.
+// my donations
 require '../includes/db.php';
 login_only();
 
-$me = $_SESSION['user_id'];   // from the session, so nobody can ask for someone else's list
+$me = $_SESSION['user_id'];   // logged in user
 
 $donations = run("SELECT d.donation_id, d.donation_date, f.fund_name, d.method, d.amount
                   FROM donations d

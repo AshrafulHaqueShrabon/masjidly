@@ -1,6 +1,5 @@
 <?php
-// Feature 12: download one month's income and spending as a CSV file (opens in Excel).
-// It is table 4 of report.php, sent as a file instead of a web page.
+// monthly report as csv
 require '../includes/db.php';
 admin_only();
 
@@ -16,7 +15,7 @@ $rows = run("SELECT f.fund_name,
              FROM funds f
              ORDER BY f.fund_name", [$month, $month, $month]);
 
-// These two lines tell the browser: this is a file to save, not a page to show
+// send as a file
 header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename="masjidly-' . $month . '.csv"');
 

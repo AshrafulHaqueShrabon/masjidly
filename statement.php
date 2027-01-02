@@ -1,6 +1,5 @@
 <?php
-// Feature 10: a printable statement of everything one donor gave in one year.
-// Members see their own; admins can open anyone's with ?user_id=
+// yearly statement
 require 'includes/db.php';
 login_only();
 
@@ -15,7 +14,7 @@ if (!$donor) {
     go('/masjidly/index.php', 'That user was not found.', 'error');
 }
 
-// Total given to each fund that year
+// total per fund
 $per_fund = run("SELECT f.fund_name, COUNT(*) AS gifts, SUM(d.amount) AS total
                  FROM donations d
                  JOIN funds f ON f.fund_id = d.fund_id
@@ -23,7 +22,7 @@ $per_fund = run("SELECT f.fund_name, COUNT(*) AS gifts, SUM(d.amount) AS total
                  GROUP BY f.fund_id, f.fund_name
                  ORDER BY total DESC", [$user_id, $year]);
 
-// Every gift that year
+// all gifts
 $gifts = run("SELECT CONCAT('MSJ-', LPAD(d.donation_id, 6, '0')) AS receipt_no,
                      d.donation_date, f.fund_name, d.method, d.amount
               FROM donations d

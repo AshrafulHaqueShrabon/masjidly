@@ -1,6 +1,5 @@
 <?php
-// Feature 7: jamaat times. Each change is a new row with the date it starts,
-// so old times stay as history and changes can be entered ahead of time.
+// jamaat times
 require '../includes/db.php';
 admin_only();
 
@@ -14,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             run("INSERT INTO jamaat_times (prayer, jamaat_time, effective_from, note, set_by) VALUES (?, ?, ?, ?, ?)",
                 [$_POST['prayer'], $_POST['jamaat_time'], $_POST['effective_from'], $_POST['note'], $_SESSION['user_id']]);
-        } catch (mysqli_sql_exception $ex) {   // UNIQUE (prayer, effective_from)
+        } catch (mysqli_sql_exception $ex) {   // same prayer and date
             go('jamaat.php', 'This prayer already has a time starting on that date.', 'error');
         }
         go('jamaat.php', 'Jamaat time saved.');
@@ -26,13 +25,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         go('jamaat.php', 'Jamaat time corrected.');
     }
 
-    if ($_POST['action'] === 'delete') {   // only a change that has not started yet
+    if ($_POST['action'] === 'delete') {   // only future ones
         run("DELETE FROM jamaat_times WHERE jamaat_id = ? AND effective_from > CURDATE()", [$_POST['jamaat_id']]);
         go('jamaat.php', 'Planned change deleted.');
     }
 }
 
-// jamaat.php?prayer=fajr shows the history of one prayer; empty = all prayers
+// one prayer or all
 $prayer = $_GET['prayer'] ?? '';
 $times = run("SELECT j.jamaat_id, j.prayer, TIME_FORMAT(j.jamaat_time, '%h:%i %p') AS jamaat,
                      j.effective_from, j.note, u.full_name AS set_by,
@@ -42,7 +41,7 @@ $times = run("SELECT j.jamaat_id, j.prayer, TIME_FORMAT(j.jamaat_time, '%h:%i %p
               WHERE ? = '' OR j.prayer = ?
               ORDER BY j.effective_from DESC, j.jamaat_time", [$prayer, $prayer]);
 
-// jamaat.php?edit=5 puts row 5 into the form
+// time to edit
 $edit = isset($_GET['edit']) ? run_one("SELECT * FROM jamaat_times WHERE jamaat_id = ?", [$_GET['edit']]) : null;
 
 $title = 'Jamaat times';

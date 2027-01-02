@@ -1,5 +1,5 @@
 <?php
-// Feature 8: every iftar pledge. "Mark paid" turns a pledge into a donation to the Ramadan Iftar fund.
+// iftar pledges
 require '../includes/db.php';
 admin_only();
 
@@ -12,12 +12,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($_POST['action'] === 'paid') {
-        $donor = $_POST['donor_id'] === '' ? null : $_POST['donor_id'];   // empty -> NULL = anonymous
+        $donor = $_POST['donor_id'] === '' ? null : $_POST['donor_id'];   // empty = anonymous
 
-        // Two tables change together, so this is one transaction: both are saved, or neither.
+        // transaction: save both or none
         mysqli_begin_transaction($conn);
         try {
-            // 1. Read the pledge. FOR UPDATE locks the row, so it cannot be paid twice at once.
+            // get the pledge
             $pledge = run_one("SELECT s.pledged_amount, r.hijri_year, r.day_number
                                FROM iftar_sponsorships s
                                JOIN ramadan_days r ON r.day_id = s.day_id
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$pledge) {
                 throw new Exception('This pledge is not waiting for payment.');
             }
-            // 2. Save the money as a donation
+            // add the donation
             $fund = run_one("SELECT fund_id FROM funds WHERE fund_name = 'Ramadan Iftar' AND is_active = 1");
             if (!$fund) {
                 throw new Exception('There is no active fund called Ramadan Iftar.');
@@ -36,12 +36,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 [$donor, $fund['fund_id'], $pledge['pledged_amount'], $_POST['method'],
                  'Iftar sponsorship, Ramadan ' . $pledge['hijri_year'] . ' day ' . $pledge['day_number'],
                  $_SESSION['user_id']]);
-            // 3. Link the pledge to that donation
+            // link them
             run("UPDATE iftar_sponsorships SET status = 'paid', donation_id = ? WHERE sponsorship_id = ?",
                 [mysqli_insert_id($conn), $id]);
             mysqli_commit($conn);
         } catch (Exception $ex) {
-            mysqli_rollback($conn);   // undo everything
+            mysqli_rollback($conn);
             go('sponsorships.php', 'Nothing was saved. ' . $ex->getMessage(), 'error');
         }
         go('sponsorships.php', 'Paid. The money is in the Ramadan Iftar fund.');
@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $year = $_GET['year'] ?? run_one("SELECT MAX(hijri_year) AS y FROM ramadan_days")['y'];
 $years = run("SELECT DISTINCT hijri_year FROM ramadan_days ORDER BY hijri_year DESC");
 
-// users is joined twice: u is who paid (from the linked donation), p is the account that pledged
+// u = who paid, p = who pledged
 $pledges = run("SELECT s.sponsorship_id, r.day_number, r.greg_date, s.people_covered, s.pledged_amount, s.status,
                        s.donation_id, COALESCE(u.full_name, 'Anonymous') AS paid_by,
                        s.pledged_by, p.full_name AS pledger, p.email AS pledger_email
@@ -100,7 +100,7 @@ require '../includes/header.php';
             <input type="hidden" name="sponsorship_id" value="<?= e($p['sponsorship_id']) ?>">
             <select name="donor_id" aria-label="Who paid">
               <option value="">Anonymous</option>
-              <?php foreach ($people as $u): // foreach, because the same list is used on every row ?>
+              <?php foreach ($people as $u): ?>
                 <option value="<?= e($u['user_id']) ?>" <?= $u['user_id'] == $p['pledged_by'] ? 'selected' : '' ?>><?= e($u['full_name']) ?></option>
               <?php endforeach; ?>
             </select>

@@ -3,14 +3,14 @@ require 'includes/db.php';
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $hash = password_hash($_POST['password'], PASSWORD_DEFAULT);   // only the hash is saved, never the password
+    $hash = password_hash($_POST['password'], PASSWORD_DEFAULT);   // hash the password
     $stmt = mysqli_prepare($conn, "INSERT INTO users (full_name, email, phone, password_hash) VALUES (?, ?, ?, ?)");
     mysqli_stmt_bind_param($stmt, 'ssss', $_POST['full_name'], $_POST['email'], $_POST['phone'], $hash);
     try {
         mysqli_stmt_execute($stmt);
         go('/masjidly/login.php', 'Account created. Please log in.');
     } catch (mysqli_sql_exception $ex) {
-        $error = 'That email is already registered.';   // email is UNIQUE
+        $error = 'That email is already registered.';
     }
 }
 

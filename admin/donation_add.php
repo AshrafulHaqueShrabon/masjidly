@@ -1,10 +1,10 @@
 <?php
-// Feature 2: record a donation, then open its receipt.
+// record a donation
 require '../includes/db.php';
 admin_only();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $donor = $_POST['donor_id'] === '' ? null : $_POST['donor_id'];      // empty -> NULL = anonymous
+    $donor = $_POST['donor_id'] === '' ? null : $_POST['donor_id'];      // empty = anonymous
     $fund  = run_one("SELECT fund_id FROM funds WHERE fund_id = ? AND is_active = 1", [$_POST['fund_id']]);
 
     if (!$fund) {
@@ -13,10 +13,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($_POST['amount'] <= 0 || $_POST['donation_date'] === '' || $_POST['donation_date'] > date('Y-m-d')) {
         go('donation_add.php', 'Enter an amount above zero and a date that is not in the future.', 'error');
     }
-    if ($_POST['donation_type'] === 'jumuah_collection' && $donor !== null) {   // the box has no single giver
+    if ($_POST['donation_type'] === 'jumuah_collection' && $donor !== null) {
         go('donation_add.php', "A Jumu'ah collection has no donor. Choose Anonymous, or change the type to Regular.", 'error');
     }
-    if ($_POST['amount'] > 99999999.99) {   // the largest amount DECIMAL(10,2) can hold
+    if ($_POST['amount'] > 99999999.99) {   // column limit
         go('donation_add.php', 'The amount is too large. The limit is ' . money(99999999.99) . '.', 'error');
     }
     run("INSERT INTO donations (donor_id, fund_id, amount, method, donation_type, donation_date, note, address, recorded_by)
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     go('../receipt.php?id=' . mysqli_insert_id($conn), 'Donation saved. This is its receipt.');
 }
 
-// Search the giver by name or phone. An empty search matches everyone.
+// search donor
 $search = $_GET['search'] ?? '';
 $people = run("SELECT user_id, full_name, phone FROM users
                WHERE full_name LIKE ? OR phone LIKE ?
@@ -52,7 +52,7 @@ require '../includes/header.php';
     <label>Donor
       <select name="donor_id">
         <option value="">Anonymous / Jumu'ah box</option>
-        <?php $first = $search !== '';   // after a search, select the first person found ?>
+        <?php $first = $search !== '';   // select first result ?>
         <?php while ($p = mysqli_fetch_assoc($people)): ?>
           <option value="<?= e($p['user_id']) ?>" <?= $first ? 'selected' : '' ?>><?= e($p['full_name']) ?> (<?= e($p['phone']) ?>)</option>
           <?php $first = false; ?>

@@ -1,5 +1,5 @@
 <?php
-// Feature 8: create all the days of one Ramadan, and set how many people are expected each day.
+// ramadan days
 require '../includes/db.php';
 admin_only();
 
@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($_POST['action'] === 'create') {
-        // One transaction: all the days are saved, or none of them
+        // save all days or none
         mysqli_begin_transaction($conn);
         try {
             for ($n = 1; $n <= $_POST['days']; $n++) {
@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $years = run("SELECT DISTINCT hijri_year FROM ramadan_days ORDER BY hijri_year DESC");
-$year  = $_GET['year'] ?? run_one("SELECT MAX(hijri_year) AS y FROM ramadan_days")['y'];   // the latest one
+$year  = $_GET['year'] ?? run_one("SELECT MAX(hijri_year) AS y FROM ramadan_days")['y'];   // latest year
 
 $days = run("SELECT r.day_id, r.day_number, DATE_FORMAT(r.greg_date, '%a %d %b %Y') AS date, r.expected_people,
                     COALESCE(SUM(s.people_covered), 0) AS covered

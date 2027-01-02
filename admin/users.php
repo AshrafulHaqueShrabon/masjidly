@@ -1,5 +1,5 @@
 <?php
-// Admin: everyone who can log in, and change a member to admin (or back).
+// users and roles
 require '../includes/db.php';
 admin_only();
 

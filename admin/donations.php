@@ -1,12 +1,12 @@
 <?php
-// Feature 2: every donation, filtered by date and fund.
+// all donations
 require '../includes/db.php';
 admin_only();
 
-// The filters come from the address: donations.php?from=2026-10-01&to=2026-10-31&fund_id=1
-$from    = $_GET['from'] ?? date('Y-01-01');   // the start of this year
+// filters
+$from    = $_GET['from'] ?? date('Y-01-01');
 $to      = $_GET['to'] ?? date('Y-m-d');
-$fund_id = $_GET['fund_id'] ?? 0;              // 0 = all funds
+$fund_id = $_GET['fund_id'] ?? 0;              // 0 = all
 
 $donations = run("SELECT d.donation_id, CONCAT('MSJ-', LPAD(d.donation_id, 6, '0')) AS receipt_no,
                          d.donation_date, COALESCE(u.full_name, 'Anonymous') AS donor,

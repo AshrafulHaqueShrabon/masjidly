@@ -1,5 +1,5 @@
 <?php
-// Feature 4: the expense categories. Only this page adds, renames or deletes them.
+// expense categories
 require '../includes/db.php';
 admin_only();
 

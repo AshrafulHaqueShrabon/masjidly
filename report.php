@@ -1,15 +1,14 @@
 <?php
-// Feature 9: the public transparency report. It only reads data, nothing is changed here.
+// public report
 require 'includes/db.php';
 
-$year  = (int) ($_GET['year'] ?? date('Y'));      // for table 3
-$month = $_GET['month'] ?? date('Y-m');           // for table 4, for example 2026-10
+$year  = (int) ($_GET['year'] ?? date('Y'));
+$month = $_GET['month'] ?? date('Y-m');
 
-// 1. Every fund's balance, from the fund_balances view
+// fund balances
 $balances = run("SELECT fund_name, total_in, total_out, balance FROM fund_balances ORDER BY balance DESC");
 
-// 2. Last 12 months. UNION ALL puts donations, expenses and salaries into one long list:
-//    money_in is filled for donations, money_out for the other two.
+// last 12 months
 $monthly = run("SELECT DATE_FORMAT(t.date, '%Y-%m') AS month,
                        SUM(t.money_in) AS income, SUM(t.money_out) AS spending
                 FROM (SELECT donation_date AS date, amount AS money_in, 0 AS money_out FROM donations
@@ -21,7 +20,7 @@ $monthly = run("SELECT DATE_FORMAT(t.date, '%Y-%m') AS month,
                 GROUP BY DATE_FORMAT(t.date, '%Y-%m')
                 ORDER BY month");
 
-// 3. The five categories that cost the most in one year
+// top 5 categories
 $top = run("SELECT c.category_name, COUNT(*) AS bills, SUM(e.amount) AS total
             FROM expenses e
             JOIN expense_categories c ON c.category_id = e.category_id
@@ -30,7 +29,7 @@ $top = run("SELECT c.category_name, COUNT(*) AS bills, SUM(e.amount) AS total
             ORDER BY total DESC
             LIMIT 5", [$year]);
 
-// 4. One month, fund by fund (admin/report_csv.php downloads the same table)
+// one month by fund
 $per_fund = run("SELECT f.fund_name,
                         (SELECT COALESCE(SUM(amount), 0) FROM donations
                          WHERE fund_id = f.fund_id AND DATE_FORMAT(donation_date, '%Y-%m') = ?) AS income,

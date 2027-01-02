@@ -1,9 +1,9 @@
 <?php
-// The first page an admin sees: totals, the low-balance alert (feature 11) and fund balances.
+// admin dashboard
 require '../includes/db.php';
 admin_only();
 
-// Money in and out since the 1st of this month
+// this month
 $month = run_one("SELECT
     (SELECT COALESCE(SUM(amount), 0) FROM donations
      WHERE donation_date >= DATE_FORMAT(CURDATE(), '%Y-%m-01')) AS money_in,
@@ -16,7 +16,7 @@ $total   = run_one("SELECT SUM(balance) AS balance FROM fund_balances");
 $pledges = run_one("SELECT COUNT(*) AS how_many, COALESCE(SUM(pledged_amount), 0) AS total
                     FROM iftar_sponsorships WHERE status = 'pledged'");
 
-// Can the General Fund pay one month of salaries?
+// low balance check
 $general  = run_one("SELECT balance FROM fund_balances WHERE fund_name = 'General Fund'")['balance'] ?? 0;
 $salaries = run_one("SELECT COALESCE(SUM(monthly_salary), 0) AS total FROM users
                      WHERE role = 'staff' AND is_active = 1")['total'];

@@ -1,15 +1,15 @@
 <?php
-// Feature 3: find a donor and see every gift, all donors, and the donors who gave more than average.
+// donor history
 require '../includes/db.php';
 admin_only();
 
-// 1. Search by name or phone: donor_history.php?search=nusrat
+// search
 $search = $_GET['search'] ?? '';
 $people = $search === '' ? null : run("SELECT user_id, full_name, phone, email FROM users
                                        WHERE full_name LIKE ? OR phone LIKE ?
                                        ORDER BY full_name", ["%$search%", "%$search%"]);
 
-// 2. One donor's gifts: donor_history.php?user_id=3
+// one donor and their gifts
 $donor = isset($_GET['user_id'])
        ? run_one("SELECT user_id, full_name, phone, email FROM users WHERE user_id = ?", [$_GET['user_id']])
        : null;
@@ -19,14 +19,14 @@ $gifts = $donor ? run("SELECT d.donation_id, d.donation_date, f.fund_name, d.met
                        WHERE d.donor_id = ?
                        ORDER BY d.donation_date DESC", [$donor['user_id']]) : null;
 
-// 3. Everyone who has given at least once. Anonymous gifts have no donor_id, so the JOIN leaves them out.
+// all donors
 $all = run("SELECT u.user_id, u.full_name, COUNT(*) AS gifts, SUM(d.amount) AS total
             FROM users u
             JOIN donations d ON d.donor_id = u.user_id
             GROUP BY u.user_id, u.full_name
             ORDER BY u.full_name");
 
-// 4. Donors whose total is above the average donor's total (HAVING with a nested query)
+// donors above average
 $above = run("SELECT u.user_id, u.full_name, COUNT(*) AS gifts, SUM(d.amount) AS total
               FROM users u
               JOIN donations d ON d.donor_id = u.user_id

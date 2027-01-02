@@ -1,9 +1,8 @@
 <?php
-// Feature 8: every day of Ramadan and how many people still need iftar.
-// Anyone can look. Logged-in users can pledge (promise) to pay for a day.
+// iftar calendar
 require 'includes/db.php';
 
-$cost = 80;   // suggested taka to feed one person
+$cost = 80;   // per person
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     login_only();
@@ -16,9 +15,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     go('iftar_calendar.php', 'Your pledge for day ' . $day['day_number'] . ' is saved. Please pay the committee.');
 }
 
-$year = run_one("SELECT MAX(hijri_year) AS y FROM ramadan_days")['y'];   // the latest Ramadan
+$year = run_one("SELECT MAX(hijri_year) AS y FROM ramadan_days")['y'];   // latest year
 
-// People covered = all pledges for that day, except the cancelled ones
+// covered and needed for each day
 $days = run("SELECT r.day_id, r.day_number, DATE_FORMAT(r.greg_date, '%a %d %b %Y') AS date,
                     r.expected_people,
                     COALESCE(SUM(s.people_covered), 0) AS covered,

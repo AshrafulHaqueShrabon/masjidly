@@ -1,6 +1,5 @@
 <?php
-// Feature 8: post programs (taleem, waz, classes, meetings) and short notices.
-// A program needs a start time. A notice has none (NULL).
+// programs and notices
 require '../includes/db.php';
 admin_only();
 
@@ -12,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         go('programs.php', 'Removed.');
     }
 
-    // action = save: program_id 0 means a new one. A notice has no time, speaker or place.
+    // save, 0 = new. notice has no time or place
     $notice   = $_POST['program_type'] === 'notice';
     $starts   = $notice ? null : $_POST['starts_at'];
     $speaker  = $notice ? null : $_POST['speaker'];
@@ -39,7 +38,7 @@ $programs = run("SELECT program_id, title, program_type, speaker, location,
                  FROM programs
                  ORDER BY program_type = 'notice', starts_at DESC, created_at DESC");
 
-// programs.php?edit=2 puts program 2 into the form
+// program to edit
 $edit = isset($_GET['edit']) ? run_one("SELECT * FROM programs WHERE program_id = ?", [$_GET['edit']]) : null;
 
 $title = 'Programs and notices';

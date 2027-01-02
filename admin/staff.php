@@ -1,18 +1,17 @@
 <?php
-// Feature 5: the paid staff. A staff member is a row in users with role = 'staff'
-// (Staff is a subclass of User in the EER diagram). People who leave are deactivated, never deleted.
+// staff
 require '../includes/db.php';
 admin_only();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = $_POST['staff_id'];
 
-    if ($_POST['action'] === 'switch') {   // active -> left, left -> active
+    if ($_POST['action'] === 'switch') {   // active / left
         run("UPDATE users SET is_active = 1 - is_active WHERE user_id = ? AND role = 'staff'", [$id]);
         go('staff.php', 'Staff status changed.');
     }
 
-    // action = save: staff_id 0 means a new person
+    // save, 0 = new
     if ($_POST['monthly_salary'] <= 0) {
         go('staff.php', 'The salary must be above zero.', 'error');
     }
@@ -23,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                  VALUES (?, ?, ?, ?, 'staff', ?, ?, ?, 1)",
                 [$_POST['full_name'], $_POST['email'], $_POST['phone'], password_hash($_POST['password'], PASSWORD_DEFAULT),
                  $_POST['designation'], $_POST['monthly_salary'], $_POST['joining_date']]);
-        } catch (mysqli_sql_exception $ex) {   // email is UNIQUE
+        } catch (mysqli_sql_exception $ex) {   // email already used
             go('staff.php', 'Not saved: that email is already used.', 'error');
         }
     } else {
@@ -34,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     go('staff.php', 'Staff member saved.');
 }
 
-// LEFT JOIN keeps the staff who were never paid
+// staff list
 $staff = run("SELECT u.user_id, u.full_name, u.designation, u.monthly_salary, u.is_active,
                      COUNT(p.salary_month) AS months_paid,
                      COALESCE(SUM(p.amount), 0) AS total_paid,
@@ -45,7 +44,7 @@ $staff = run("SELECT u.user_id, u.full_name, u.designation, u.monthly_salary, u.
               GROUP BY u.user_id, u.full_name, u.designation, u.monthly_salary, u.is_active
               ORDER BY u.is_active DESC, u.full_name");
 
-// staff.php?edit=17 puts that person into the form
+// staff to edit
 $edit = isset($_GET['edit'])
       ? run_one("SELECT * FROM users WHERE user_id = ? AND role = 'staff'", [$_GET['edit']])
       : null;

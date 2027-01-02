@@ -1,29 +1,28 @@
-// Click a column heading to sort a table, click again to turn the order around.
-// It only moves rows that are already on the page. Nothing is sent to the server.
+// sort a table by clicking a heading
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-// 05:25 PM -> minutes since midnight
+// time to minutes
 function minutes(hour, minute, half) {
   return (hour % 12 + (half === 'PM' ? 12 : 0)) * 60 + Number(minute);
 }
 
-// Turn what a cell shows into something that can be compared: a number, a text, or null when it is empty.
+// value of a cell
 function cellValue(cell) {
-  const field = cell.querySelector('input:not([type=hidden])');     // a cell with a form: use what is in the field
+  const field = cell.querySelector('input:not([type=hidden])');
   let text = cell.dataset.sort ?? (field ? field.value : cell.querySelector('select') ? '' : cell.textContent);
   text = text.trim();
   if (text === '' || text === '-' || text === 'Never') return null;
 
-  if (/^(Tk )?-?[\d,]+(\.\d+)?$/.test(text)) return Number(text.replace(/Tk |,/g, ''));      // Tk 1,200.00
+  if (/^(Tk )?-?[\d,]+(\.\d+)?$/.test(text)) return Number(text.replace(/Tk |,/g, ''));      // money
 
-  let m = text.match(/^(\d{4})-(\d\d)(?:-(\d\d))?/);                                         // 2026-12-31 or 2026-12
+  let m = text.match(/^(\d{4})-(\d\d)(?:-(\d\d))?/);                                         // date
   if (m) return Date.UTC(m[1], m[2] - 1, m[3] ?? 1);
 
-  m = text.match(/^(\d\d):(\d\d) ([AP]M)$/);                                                 // 05:25 PM
+  m = text.match(/^(\d\d):(\d\d) ([AP]M)$/);                                                 // time
   if (m) return minutes(m[1], m[2], m[3]);
 
-  m = text.match(/(?:(\d\d) )?([A-Z][a-z]{2})[a-z]* (\d{4})(?:, (\d\d):(\d\d) ([AP]M))?$/);  // 08 Feb 2027, 07:45 PM
+  m = text.match(/(?:(\d\d) )?([A-Z][a-z]{2})[a-z]* (\d{4})(?:, (\d\d):(\d\d) ([AP]M))?$/);  // date with month name
   if (m && MONTHS.includes(m[2])) {
     return Date.UTC(m[3], MONTHS.indexOf(m[2]), m[1] ?? 1) + (m[4] ? minutes(m[4], m[5], m[6]) * 60000 : 0);
   }
@@ -37,21 +36,21 @@ function compare(a, b) {
 
 function sortTable(table, heading) {
   const column = heading.cellIndex;
-  const down = heading.getAttribute('aria-sort') === 'ascending';   // already going up, so now go down
+  const down = heading.getAttribute('aria-sort') === 'ascending';
   for (const th of table.rows[0].cells) th.removeAttribute('aria-sort');
   heading.setAttribute('aria-sort', down ? 'descending' : 'ascending');
 
   const rows = [...table.rows].slice(1).filter(row => !row.classList.contains('total'));
-  const total = table.querySelector('tr.total');                    // the total always stays last
+  const total = table.querySelector('tr.total');                    // keep total last
   rows.map(row => ({ row, value: cellValue(row.cells[column]) }))
       .sort((a, b) => {
-        if (a.value === null || b.value === null) return (a.value === null) - (b.value === null);   // empty cells go last
+        if (a.value === null || b.value === null) return (a.value === null) - (b.value === null);   // empty cells last
         return down ? compare(b.value, a.value) : compare(a.value, b.value);
       })
       .forEach(item => table.tBodies[0].insertBefore(item.row, total));
 }
 
-// Give every heading a button, except on tables with fewer than two rows and on headings without a name.
+// add buttons to the headings
 for (const table of document.querySelectorAll('main table')) {
   const headings = [...table.rows[0].cells];
   const rows = [...table.rows].slice(1).filter(row => !row.classList.contains('total'));

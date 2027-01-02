@@ -1,29 +1,29 @@
 <?php
-// Home page (features 7 and 8): today's jamaat times, coming changes, notices and programs.
+// home page
 require 'includes/db.php';
 
-// For each prayer, the row with the latest start date that is not in the future
+// today's times
 $times = run("SELECT prayer, TIME_FORMAT(jamaat_time, '%h:%i %p') AS jamaat
               FROM jamaat_times j
               WHERE effective_from = (SELECT MAX(effective_from) FROM jamaat_times
                                       WHERE prayer = j.prayer AND effective_from <= CURDATE())
               ORDER BY jamaat_time");
 
-// Changes that start later
+// coming changes
 $changes = run("SELECT prayer, TIME_FORMAT(jamaat_time, '%h:%i %p') AS jamaat,
                        DATE_FORMAT(effective_from, '%d %b %Y') AS starts
                 FROM jamaat_times
                 WHERE effective_from > CURDATE()
                 ORDER BY effective_from, prayer");
 
-// The five newest notices
+// last 5 notices
 $notices = run("SELECT title, description, DATE_FORMAT(created_at, '%d %b %Y') AS posted
                 FROM programs
                 WHERE program_type = 'notice'
                 ORDER BY created_at DESC, program_id DESC
                 LIMIT 5");
 
-// Programs that have not started yet
+// upcoming programs
 $programs = run("SELECT title, program_type, description, speaker, location,
                         DATE_FORMAT(starts_at, '%d %b %Y, %h:%i %p') AS starts
                  FROM programs

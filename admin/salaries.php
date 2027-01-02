@@ -1,6 +1,5 @@
 <?php
-// Feature 6: pay each active staff member once a month, from a fund that has enough money.
-// The database stops a double payment: PRIMARY KEY (staff_id, salary_month).
+// salaries
 require '../includes/db.php';
 admin_only();
 
@@ -26,11 +25,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     go($back, 'Salary paid to ' . $staff['full_name'] . '.');
 }
 
-// The month to show, for example 2026-10. salary_month stores it as 2026-10-01.
+// selected month
 $month = $_GET['month'] ?? date('Y-m', strtotime('first day of last month'));
 $first = $month . '-01';
 
-// Active staff with no payment for this month (NOT EXISTS)
+// not paid yet
 $unpaid = run("SELECT u.user_id, u.full_name, u.designation, u.monthly_salary
                FROM users u
                WHERE u.role = 'staff' AND u.is_active = 1 AND u.joining_date <= LAST_DAY(?)
@@ -77,7 +76,7 @@ require '../includes/header.php';
             <input type="hidden" name="staff_id" value="<?= e($s['user_id']) ?>">
             <input type="hidden" name="month" value="<?= e($month) ?>">
             <select name="fund_id" aria-label="Fund">
-              <?php foreach ($funds as $f): // foreach, because the same list is used on every row ?>
+              <?php foreach ($funds as $f): ?>
                 <option value="<?= e($f['fund_id']) ?>" <?= $f['fund_name'] === 'General Fund' ? 'selected' : '' ?>><?= e($f['fund_name']) ?> (<?= money($f['balance']) ?>)</option>
               <?php endforeach; ?>
             </select>
